@@ -9,18 +9,21 @@ import { aboutAwardGroups } from "../data/awards";
 ---
 
 <BaseLayout title="About - Three Sinha">
-  <PageTitle title="About" variant="plain" />
+  <PageTitle title="About" />
 
-  <!-- Intro: text left, MD photo right -->
-  <section>
-    <div class="container-boxed py-[10px]">
+  <!-- Intro: text left, MD photo right (grey) -->
+  <section class="bg-[#f6f6f6] max-md:pb-[21px] md:pt-20 md:pb-[50px]">
+    <div class="container-boxed max-md:px-0 md:py-[10px]">
       <div class="flex flex-col md:flex-row">
-        <div class="w-full p-[10px] md:w-1/2">
-          <h2 class="section-h2 mb-5" set:html={aboutIntro.heading} />
-          <div class="prose-wp" set:html={aboutIntro.left[0]} />
-          <div class="prose-wp" set:html={aboutIntro.left[1]} />
+        <div class="w-full md:w-1/2 md:px-10">
+          <div class="px-5 pt-[50px] md:p-0">
+            <h2 class="section-h2 mb-5 max-md:pb-[11px]" set:html={aboutIntro.heading} />
+            <div class="prose-wp flow-root" set:html={aboutIntro.left[0]} />
+          </div>
+          <!-- on phones the live site shows this paragraph full width with no side padding -->
+          <div class="prose-wp flow-root max-md:mt-[50px] max-md:pb-10 max-md:[&_p]:mb-0" set:html={aboutIntro.left[1]} />
         </div>
-        <div class="w-full p-[10px] md:w-1/2">
+        <div class="w-full p-5 md:w-1/2 md:pt-0 md:pr-0 md:pb-[30px] md:pl-[37px]">
           <img
             src={aboutIntro.image}
             alt="Three Sinha Managing Director"
@@ -28,27 +31,27 @@ import { aboutAwardGroups } from "../data/awards";
             height="1280"
             class="mb-5 block h-auto w-full"
           />
-          <div class="prose-wp" set:html={aboutIntro.right} />
+          <div class="prose-wp flow-root max-md:mt-10 max-md:pb-10" set:html={aboutIntro.right} />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- YouTube videos -->
-  <section>
+  <!-- YouTube videos (white) -->
+  <section class="bg-white">
     <div class="container-boxed py-[10px]">
       <YouTubeFeed />
     </div>
   </section>
 
-  <div class="h-5" aria-hidden="true"></div>
+  <div class="h-[2px] bg-[#f6f6f6]" aria-hidden="true"></div>
 
-  <!-- Vision / Mission -->
-  <section>
+  <!-- Vision / Mission (grey) -->
+  <section class="bg-[#f6f6f6] px-10 pt-[50px] pb-[60px] md:p-[60px] md:pb-[70px]">
     <div class="mx-auto flex max-w-[1200px] flex-col md:flex-row">
       {
         visionMission.map((v) => (
-          <div class="w-full p-[10px] text-center md:w-1/2">
+          <div class="w-full p-[10px] md:w-1/2">
             <h3 class="section-h2 mb-5">{v.title}</h3>
             <p class="text-[13.68px] leading-[1.6] md:text-[15px] md:leading-6">{v.text}</p>
           </div>
@@ -57,31 +60,34 @@ import { aboutAwardGroups } from "../data/awards";
     </div>
   </section>
 
-  <!-- Achievements -->
-  <section>
+  <!-- Achievements (grey) -->
+  <section class="bg-[#f6f6f6] py-[50px]">
     <div class="container-boxed py-[10px]">
-      <h2 class="section-h2 mb-5 px-0">Our <span class="text-brand">Achievements</span></h2>
+      <h2 class="section-h2 mb-[70px] text-center max-md:pb-[11px]">Our <span class="text-brand">Achievements</span></h2>
       <AwardGroups groups={aboutAwardGroups} />
     </div>
   </section>
 
-  <!-- Testimonials -->
-  <section>
+  <!-- Testimonials: white boxes on grey -->
+  <section class="bg-[#f6f6f6] py-20">
     <div class="mx-auto flex max-w-[1200px] flex-col md:flex-row">
       {
         testimonialColumns.map((col, i) => (
           <div class="w-full p-[10px] md:w-1/3">
             {i === 0 && (
-              <h2 class="section-h2 mb-5">
+              <h2 class="section-h2 mb-5 max-md:pb-[11px] max-md:text-center">
                 Customer <span class="text-brand">Testimonials</span>
               </h2>
             )}
             {col.map((t) => (
-              <figure class="testimonial mb-5 text-center last:mb-0">
+              <figure class="testimonial mb-5 rounded-[5px] bg-white p-[50px] text-center last:mb-0">
                 <blockquote class="mb-5 text-[17.78px] leading-[21.89px] md:text-[19.5px] md:leading-6">{t.text}</blockquote>
                 <figcaption>
                   <cite class="block text-[13.68px] leading-[1.5] not-italic md:text-[15px]">{t.name}</cite>
-                  <span class="block text-[11.63px] leading-[11.63px] md:text-[12.75px] md:leading-[13px]" set:html={t.job} />
+                  <span
+                    class="block text-[11.63px] leading-[11.63px] md:text-[12.75px] md:leading-[13px]"
+                    set:html={t.job}
+                  />
                 </figcaption>
               </figure>
             ))}
@@ -92,9 +98,10 @@ import { aboutAwardGroups } from "../data/awards";
   </section>
 
   <!-- Branches with maps -->
-  <section>
-    <div class="container-boxed py-[10px]">
-      <BranchRows iconSize="15px" mobileTextPad={10} />
+  <section class="mt-[60px]">
+    <div class="mx-auto max-w-[1200px]">
+      <BranchRows iconSize="15px" />
     </div>
   </section>
+  <div class="h-[60px]" aria-hidden="true"></div>
 </BaseLayout>

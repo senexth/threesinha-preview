@@ -4,10 +4,12 @@ import type { AwardGroup } from "../../data/awards";
 
 interface Props {
   groups: AwardGroup[];
-  /** extra space under each group (Awards page uses 50px, About uses none) */
+  /** extra space under each group (50px on the live site) */
   groupGap?: number;
+  /** group title weight (the live site uses 900 / black) */
+  headingWeight?: 500 | 900;
 }
-const { groups, groupGap = 0 } = Astro.props;
+const { groups, groupGap = 50, headingWeight = 900 } = Astro.props;
 
 // WordPress thumbnails carry their size in the file name, e.g. "INCO-300x180.avif"
 const size = (src: string) => {
@@ -24,7 +26,7 @@ const rows = <T,>(list: T[], size: number) =>
     groups.map((group, gi) => (
       <div style={gi < groups.length - 1 && groupGap ? `margin-bottom:${groupGap}px` : undefined}>
         <div class="p-[10px]">
-          <h3 class="font-montserrat text-[20px] leading-[1.3] font-medium text-heading md:text-[19px]">{group.title}</h3>
+          <h3 class="font-montserrat text-[20px] leading-[1.3] text-heading max-md:pb-[11px] md:text-[19px]" style={`font-weight:${headingWeight}`}>{group.title}</h3>
         </div>
         {rows(group.awards, 4).map((row) => (
           <div class="grid grid-cols-1 md:grid-cols-4">

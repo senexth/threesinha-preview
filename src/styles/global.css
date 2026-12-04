@@ -86,7 +86,7 @@
   }
   /* WordPress text blocks: paragraphs are spaced 2.5em apart */
   .prose-wp p {
-    margin-bottom: 37.5px;
+    margin-bottom: 2.5em;
   }
   /* Big faded background words ("PRODUCTS", "CONTACT US"...) */
   .ghost-title {
