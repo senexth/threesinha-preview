@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@import "@fontsource/open-sans/400.css";
+@import "@fontsource/open-sans/600.css";
+@import "@fontsource/open-sans/700.css";
+@import "@fontsource/montserrat/400.css";
+@import "@fontsource/montserrat/500.css";
+@import "@fontsource/montserrat/600.css";
+@import "@fontsource/montserrat/700.css";
+@import "@fontsource/montserrat/900.css";
+@import "@fontsource/raleway/400.css";
+@import "@fontsource/raleway/600.css";
+@import "@fontsource/raleway/700.css";
+@import "@fontsource/poppins/600.css";
+
+/*
+ * Design tokens measured from the live WordPress site (Astra + Elementor).
+ * Breakpoints follow Elementor: mobile <= 767px, tablet <= 1024px.
+ */
+@theme {
+  --color-brand: #ff0000;
+  --color-ink: #212121;
+  --color-heading: #0a0a0a;
+  --color-dark: #232323;
+  --color-muted: #616161;
+  --color-text-soft: #3a3a3a;
+  --color-panel: #f9f9f9;
+  --color-btn-dark: #30343b;
+
+  --font-body: "Open Sans", sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-raleway: "Raleway", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  /* The live site asks for "Nexa-Regular" but never loads it, so browsers fall back to sans-serif */
+  --font-nexa: "Nexa-Regular", sans-serif;
+
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1025px;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-ink);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (max-width: 767px) {
+    body {
+      font-size: 13.68px;
+    }
+  }
+  a {
+    color: var(--color-brand);
+    text-decoration: none;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  /* Elementor "boxed" container: 1200px wide with 10px column padding */
+  .container-boxed {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 10px;
+  }
+  /* Elementor section heading (Montserrat 40px semi-bold) */
+  .section-h2 {
+    font-family: var(--font-montserrat);
+    font-size: 40px;
+    line-height: 52px;
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  @media (max-width: 767px) {
+    .section-h2 {
+      font-size: 20px;
+      line-height: 26px;
+    }
+  }
+  /* WordPress text blocks: paragraphs are spaced 2.5em apart */
+  .prose-wp p {
+    margin-bottom: 37.5px;
+  }
+  /* Big faded background words ("PRODUCTS", "CONTACT US"...) */
+  .ghost-title {
+    font-weight: 600;
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+  }
+}

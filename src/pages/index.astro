@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroSlider from "../components/home/HeroSlider.astro";
+import GroupSection from "../components/home/GroupSection.astro";
+import ClientsSection from "../components/home/ClientsSection.astro";
+import ProductsSection from "../components/home/ProductsSection.astro";
+import AwardsSection from "../components/home/AwardsSection.astro";
+import HomePopup from "../components/home/HomePopup.astro";
+---
+
+<BaseLayout
+  title="Three Sinha - Sri Lanka’s Premier Roller Door Makers"
+  description="Three Sinha is Sri Lanka's premier roller door makers with 52-years of experience in the industry."
+>
+  <HeroSlider />
+  <GroupSection />
+  <ClientsSection />
+  <ProductsSection />
+  <AwardsSection />
+
+  <!-- Big faded "CONTACT US" title above the footer (hidden on phones) -->
+  <section class="mt-[50px] h-[246px] pt-[10px] max-md:hidden" aria-hidden="true">
+    <p
+      class="ghost-title mx-auto max-w-[1180px] font-poppins text-[90px] leading-[1.3] text-[rgba(139,139,139,0.2)] lg:text-[127.5px] lg:leading-[165.75px]"
+    >
+      CONTACT US
+    </p>
+  </section>
+
+  <HomePopup />
+</BaseLayout>

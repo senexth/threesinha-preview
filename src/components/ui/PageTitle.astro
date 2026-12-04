@@ -1,0 +1,25 @@
+---
+/**
+ * Big page title (H1, Montserrat 70px).
+ * variant "plain" = About page (white, no padding)
+ * variant "grey"  = Contact / Awards pages (#f6f6f6, 40px top padding)
+ */
+interface Props {
+  title: string;
+  variant?: "plain" | "grey";
+}
+const { title, variant = "grey" } = Astro.props;
+---
+
+<section class:list={[variant === "grey" ? "bg-[#f6f6f6] pt-10" : ""]}>
+  <div class="container-boxed py-[10px]">
+    <h1
+      class:list={[
+        "font-montserrat text-[35px] leading-[49px] font-semibold text-heading md:text-[70px] md:leading-[98px]",
+        variant === "grey" ? "text-center" : "",
+      ]}
+    >
+      {title}
+    </h1>
+  </div>
+</section>

@@ -1,0 +1,317 @@
+---
+import { mainNav, type NavItem } from "../../data/navigation";
+import { media } from "../../data/site";
+
+const current = Astro.url.pathname;
+const isActive = (item: NavItem): boolean =>
+  item.href === current || (item.children?.some(isActive) ?? false);
+---
+
+<header class="site-header relative z-50 bg-white px-0 md:px-[30px]">
+  <div class="flex flex-wrap items-center justify-between p-[10px] pb-[10px]">
+    <a href="/" class="block w-[197px] md:w-[300px]" aria-label="Three Sinha home">
+      <img
+        src={media("2025/04/Three_sinha_Logo-300x59.avif")}
+        alt="Three Sinha"
+        width="300"
+        height="59"
+        class="block h-auto w-full"
+        fetchpriority="high"
+      />
+    </a>
+
+    <!-- Desktop menu (>= 1025px) -->
+    <nav class="desktop-nav hidden lg:block" aria-label="Main menu">
+      <ul class="flex items-center">
+        {
+          mainNav.map((item) => (
+            <li class="menu-item relative">
+              <a
+                href={item.href}
+                class:list={["menu-link", { active: isActive(item) }]}
+                aria-haspopup={item.children ? "true" : undefined}
+              >
+                {item.label}
+                {item.children && <span class="arrow" aria-hidden="true" />}
+              </a>
+              {item.children && (
+                <ul class="sub-menu">
+                  {item.children.map((child) => (
+                    <li class="menu-item relative">
+                      <a href={child.href} class:list={["sub-link", { active: isActive(child) }]}>
+                        {child.label}
+                        {child.children && <span class="arrow arrow-right" aria-hidden="true" />}
+                      </a>
+                      {child.children && (
+                        <ul class="sub-menu sub-menu-nested">
+                          {child.children.map((leaf) => (
+                            <li class="menu-item">
+                              <a href={leaf.href} class:list={["sub-link", { active: isActive(leaf) }]}>
+                                {leaf.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Mobile / tablet toggle (<= 1024px) -->
+    <button
+      type="button"
+      class="menu-toggle flex h-[37px] w-[36px] items-center justify-center lg:hidden"
+      aria-label="Menu Toggle"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg width="22" height="22" viewBox="0 0 448 512" aria-hidden="true" class="fill-[#212121]">
+        <path
+          d="M432 416H16a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h416a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zm0-128H16a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h416a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zm0-128H16a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h416a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zm0-128H16A16 16 0 0 0 0 48v32a16 16 0 0 0 16 16h416a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16z"
+        ></path>
+      </svg>
+    </button>
+
+    <!-- Search: under the logo on desktop, full width on tablet/mobile -->
+    <form
+      class="site-search relative mt-0 w-full lg:w-[320px]"
+      action="https://www.google.com/search"
+      method="get"
+      role="search"
+    >
+      <input type="hidden" name="as_sitesearch" value="threesinha.lk" />
+      <svg
+        class="pointer-events-none absolute top-1/2 left-[15px] -translate-y-1/2"
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        aria-hidden="true"
+      >
+        <circle fill="none" stroke="#999" stroke-width="1.1" cx="9" cy="9" r="7"></circle>
+        <path fill="none" stroke="#999" stroke-width="1.1" d="M14,14 L18,18 L14,14 Z"></path>
+      </svg>
+      <input
+        type="search"
+        name="q"
+        placeholder="Search..."
+        aria-label="Search"
+        class="h-[50px] w-full rounded-[3px] bg-[#f8f8f8] pr-[15px] pl-[50px] text-[15px] text-[#666] placeholder:text-[#999] focus:outline-none"
+      />
+    </form>
+  </div>
+
+  <!-- Mobile dropdown menu -->
+  <nav id="mobile-menu" class="mobile-nav hidden lg:hidden" aria-label="Mobile menu">
+    <ul>
+      {
+        mainNav.map((item) => (
+          <li class="m-item">
+            <div class="m-row">
+              <a href={item.href} class:list={{ active: isActive(item) }}>
+                {item.label}
+              </a>
+              {item.children && (
+                <button type="button" class="m-expand" aria-label={`Open ${item.label} submenu`} aria-expanded="false">
+                  <span class="arrow" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            {item.children && (
+              <ul class="m-sub hidden">
+                {item.children.map((child) => (
+                  <li class="m-item">
+                    <div class="m-row">
+                      <a href={child.href} class="pl-[35px]">
+                        {child.label}
+                      </a>
+                      {child.children && (
+                        <button type="button" class="m-expand" aria-label={`Open ${child.label} submenu`} aria-expanded="false">
+                          <span class="arrow" aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+                    {child.children && (
+                      <ul class="m-sub hidden">
+                        {child.children.map((leaf) => (
+                          <li class="m-item">
+                            <div class="m-row">
+                              <a href={leaf.href} class="pl-[55px]">
+                                {leaf.label}
+                              </a>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  /* ---- Desktop menu (values from the Elementor header template) ---- */
+  .menu-link {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    font-size: 16px;
+    line-height: 16px;
+    color: #000;
+    background: #fff;
+    transition: color 0.2s;
+  }
+  .menu-link:hover,
+  .menu-link.active,
+  .menu-item:hover > .menu-link {
+    color: #ff0000;
+  }
+  .arrow {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 11px;
+    margin-right: 2px; /* the Font Awesome glyph was 9px wide */
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .arrow-right {
+    margin-left: auto;
+    transform: rotate(-45deg);
+  }
+
+  .sub-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 20;
+    width: 220px;
+    margin-top: 15px;
+    background: #fff;
+    border-style: solid;
+    border-width: 2px 1px 1px;
+    border-color: #ff0000;
+    box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+  }
+  /* Invisible bridge so the menu does not close while moving the mouse down */
+  .sub-menu::before {
+    content: "";
+    position: absolute;
+    inset: -17px 0 auto 0;
+    height: 17px;
+  }
+  .sub-menu-nested {
+    top: -2px;
+    left: 100%;
+    margin-top: 0;
+  }
+  .sub-menu-nested::before {
+    inset: 0 auto 0 -10px;
+    width: 10px;
+    height: auto;
+  }
+  .menu-item:hover > .sub-menu,
+  .menu-item:focus-within > .sub-menu {
+    opacity: 1;
+    visibility: visible;
+  }
+  .desktop-nav > ul > li:last-child .sub-menu,
+  .desktop-nav > ul > li:nth-last-child(2) .sub-menu {
+    left: auto;
+    right: 0;
+  }
+  .desktop-nav > ul > li:nth-last-child(-n + 4) .sub-menu-nested {
+    left: auto;
+    right: 100%;
+  }
+  .sub-link {
+    display: flex;
+    align-items: center;
+    padding: 15px 15px 15px 35px;
+    font-size: 15px;
+    line-height: 1.3;
+    color: #000;
+  }
+  .sub-link:hover,
+  .sub-link.active {
+    color: #ff0000;
+  }
+
+  /* ---- Mobile / tablet menu ---- */
+  .mobile-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    /* opens just under the toggle row (toggle bottom 47px + 15px gap) */
+    top: 62px;
+    z-index: 30;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    background: #fff;
+    border-style: solid;
+    border-width: 2px 1px 1px;
+    border-color: #ff0000;
+  }
+  .mobile-nav.open {
+    display: block;
+  }
+  .m-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .m-row a {
+    flex: 1;
+    padding: 15px;
+    font-size: 16px;
+    line-height: 16px;
+    color: #000;
+  }
+  .m-row a.active,
+  .m-row a:hover {
+    color: #ff0000;
+  }
+  .m-expand {
+    padding: 15px 20px;
+    color: #000;
+  }
+  .m-expand[aria-expanded="true"] .arrow {
+    transform: translateY(2px) rotate(-135deg);
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header");
+  const toggle = header?.querySelector<HTMLButtonElement>(".menu-toggle");
+  const menu = header?.querySelector<HTMLElement>("#mobile-menu");
+
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    menu?.classList.toggle("open", !open);
+  });
+
+  header?.querySelectorAll<HTMLButtonElement>(".m-expand").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sub = btn.closest(".m-item")?.querySelector<HTMLElement>(":scope > .m-sub");
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      sub?.classList.toggle("hidden", open);
+    });
+  });
+</script>

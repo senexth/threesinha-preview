@@ -1,0 +1,38 @@
+---
+import { groupCompanies } from "../../data/home";
+---
+
+<!-- "THREE SINHA GROUP" ghost title (absolute, overlaps the next block like the original) -->
+<section class="relative h-[30px] max-md:hidden" aria-hidden="true">
+  <div class="container-boxed relative h-full">
+    <p
+      class="ghost-title absolute top-[71px] right-0 left-0 font-montserrat text-[70px] leading-[1.4] text-[rgba(139,139,139,0.28)] lg:text-[95px] lg:leading-[133px]"
+    >
+      THREE SINHA GROUP
+    </p>
+  </div>
+</section>
+
+<section class="pt-[17px] pb-[50px] md:py-[140px]">
+  <div class="container-boxed">
+    <div class="px-[10px] md:pt-[50px] md:pb-[50px]">
+      <h2
+        class="text-center font-nexa text-[32px] leading-[44.8px] font-normal text-ink md:text-[39px] md:leading-[54.6px]"
+      >
+        THE GO TO NAME FOR YOUR <b>HOME IMPROVEMENT</b> NEEDS
+      </h2>
+
+      <div class="mt-5 hidden h-[70px] grid-cols-4 pt-[11px] md:grid">
+        {
+          groupCompanies.map((c) => (
+            <div class="flex items-start justify-start pl-px first:justify-center first:pl-0">
+              <a href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noopener">
+                <img src={c.logo} alt={c.name} style={`width:${c.width}px`} class="block h-auto" loading="lazy" />
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,97 @@
+---
+import { clientStrips } from "../../data/home";
+import { media } from "../../data/site";
+
+// Duplicate the list so the carousel can loop forever without a visible jump
+const loop = [...clientStrips, ...clientStrips];
+---
+
+<section
+  class="bg-cover bg-center py-20"
+  style={`background-image:url('${media("2020/05/marble-surface-wall-white-1323712.jpg")}')`}
+>
+  <div class="container-boxed py-[10px]">
+    <h2 class="text-center font-montserrat text-[29px] leading-[37.7px] font-medium text-heading">
+      A FEW OF OUR TRUSTED <b class="font-black">CLIENTS</b>
+    </h2>
+
+    <div class="clients mt-5 overflow-hidden py-[10px]" data-clients>
+      <div class="clients-track flex">
+        {
+          loop.map((c, i) => (
+            <div class="client-slide flex shrink-0 justify-center" aria-hidden={i >= clientStrips.length ? "true" : undefined}>
+              <img src={c.src} alt={c.alt} width="91" height="300" loading="lazy" class="block h-[300px] w-[91px]" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .clients {
+    --per-view: 6;
+    --gap: 4px;
+  }
+  @media (max-width: 1024px) {
+    .clients {
+      --per-view: 4;
+    }
+  }
+  @media (max-width: 767px) {
+    .clients {
+      --per-view: 1;
+      --gap: 20px;
+    }
+  }
+  .clients-track {
+    gap: var(--gap);
+    transition: transform 0.5s ease;
+  }
+  .client-slide {
+    width: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-clients]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>(".clients-track")!;
+    const slides = [...track.children] as HTMLElement[];
+    const realCount = slides.length / 2;
+    let index = 0;
+
+    const step = () => {
+      const slide = slides[0];
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return slide.getBoundingClientRect().width + gap;
+    };
+
+    const move = (animate = true) => {
+      track.style.transition = animate ? "" : "none";
+      track.style.transform = `translateX(${-index * step()}px)`;
+    };
+
+    track.addEventListener("transitionend", () => {
+      if (index >= realCount) {
+        index -= realCount;
+        move(false);
+      }
+    });
+
+    let timer = window.setInterval(() => {
+      index += 1;
+      move();
+    }, 3000);
+
+    // pause while hovering, like Swiper's pauseOnHover
+    root.addEventListener("mouseenter", () => window.clearInterval(timer));
+    root.addEventListener("mouseleave", () => {
+      timer = window.setInterval(() => {
+        index += 1;
+        move();
+      }, 3000);
+    });
+    window.addEventListener("resize", () => move(false));
+  });
+</script>

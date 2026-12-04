@@ -1,0 +1,39 @@
+---
+/** Branch map (was WP Go Maps with OpenStreetMap tiles), now Leaflet + OpenStreetMap. */
+import { branchMap } from "../../data/branches";
+---
+
+<div class="branch-map h-[820px] w-full" data-branch-map data-map={JSON.stringify(branchMap)}></div>
+
+<script>
+  import L from "leaflet";
+  import "leaflet/dist/leaflet.css";
+
+  const pin = L.divIcon({
+    className: "branch-pin",
+    html: `<svg width="22" height="40" viewBox="0 0 22 40" aria-hidden="true"><path d="M11 0C4.9 0 0 4.9 0 11c0 8.3 11 29 11 29s11-20.7 11-29C22 4.9 17.1 0 11 0z" fill="#ea4335" stroke="#a52714" stroke-width="1"/><circle cx="11" cy="11" r="4" fill="#a52714"/></svg>`,
+    iconSize: [22, 40],
+    iconAnchor: [11, 40],
+  });
+
+  document.querySelectorAll<HTMLElement>("[data-branch-map]").forEach((el) => {
+    const data = JSON.parse(el.dataset.map ?? "{}") as {
+      center: [number, number];
+      zoom: number;
+      markers: [number, number][];
+    };
+    const map = L.map(el, { scrollWheelZoom: false }).setView(data.center, data.zoom);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+    data.markers.forEach((m) => L.marker(m, { icon: pin }).addTo(map));
+  });
+</script>
+
+<style is:global>
+  .branch-pin {
+    background: none;
+    border: 0;
+  }
+</style>

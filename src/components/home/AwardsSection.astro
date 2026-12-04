@@ -1,0 +1,52 @@
+---
+import { awards } from "../../data/home";
+import { media } from "../../data/site";
+---
+
+<section class="bg-panel px-[15px] pt-[35px] md:px-0 md:py-5">
+  <div class="mx-auto flex max-w-[1200px] flex-col md:flex-row md:items-center">
+    <div class="w-full md:w-1/2 md:pl-10 md:pr-[68px]">
+      <h2
+        class="font-montserrat text-[20px] leading-[26px] font-semibold text-heading md:max-w-[460px] md:text-[40px] md:leading-[52px] max-md:mt-[50px]"
+      >
+        <span class="text-brand">60 Years</span> of unparalleled<br />excellence
+      </h2>
+
+      <ul class="mt-5">
+        {
+          awards.map((a) => (
+            <li class="flex items-start leading-6">
+              <svg class="mt-[5px] h-[14px] w-[14px] shrink-0" viewBox="0 0 512 512" aria-hidden="true">
+                <path
+                  fill="#212121"
+                  d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm80 248c0 44.112-35.888 80-80 80s-80-35.888-80-80 35.888-80 80-80 80 35.888 80 80z"
+                />
+              </svg>
+              <span class="pl-[5px] text-[15px] max-md:text-[13.68px]">{a}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-5 p-[10px] max-md:text-center">
+        <a
+          href="/awards/"
+          class="inline-block bg-brand px-[60px] py-[18px] font-montserrat text-[15px] leading-[15px] font-bold text-white capitalize transition-opacity hover:opacity-90"
+        >
+          View All Awards
+        </a>
+      </div>
+    </div>
+
+    <div class="w-full md:w-1/2">
+      <img
+        src={media("2025/11/CNCIEdited-800x480.avif")}
+        alt="CNCI Achiever Awards"
+        width="800"
+        height="480"
+        loading="lazy"
+        class="block w-full md:ml-[-28px] md:w-[calc(100%+28px)] md:max-w-[628px] max-md:mt-5"
+      />
+    </div>
+  </div>
+</section>

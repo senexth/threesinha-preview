@@ -1,0 +1,220 @@
+---
+/** "Explore our range" gallery (was Visual Portfolio: 3 columns, 15px gap, 6 per page, load more). */
+import { productFilters, productGallery } from "../../data/home";
+---
+
+<section class="relative pt-10 pb-[54px]" id="products">
+  <p
+    class="ghost-title absolute top-[22px] right-0 left-0 mx-auto max-w-[1200px] font-montserrat text-[127.5px] leading-[165.75px] text-[rgba(139,139,139,0.2)] max-md:hidden"
+    aria-hidden="true"
+  >
+    PRODUCTS
+  </p>
+
+  <div class="container-boxed relative">
+    <div class="h-[44px] max-md:hidden" aria-hidden="true"></div>
+    <h2
+      class="mt-[52px] px-5 text-center font-raleway text-[29px] leading-[37.7px] font-semibold text-heading max-md:mt-0"
+    >
+      EXPLORE OUR RANGE OF FINEST PRODUCTS
+    </h2>
+
+    <div class="gallery mt-10" data-gallery>
+      <ul class="flex flex-wrap justify-center" role="tablist" aria-label="Filter products">
+        {
+          productFilters.map((f, i) => (
+            <li>
+              <button
+                type="button"
+                class:list={["filter-btn", { active: i === 0 }]}
+                data-filter={f.value}
+                role="tab"
+                aria-selected={i === 0 ? "true" : "false"}
+              >
+                {f.label}
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="grid-items mt-5">
+        {
+          productGallery.map((item) => (
+            <a
+              href={item.src}
+              class="tile"
+              data-category={item.category ?? "all"}
+              data-lightbox
+              aria-label={item.title || "View image"}
+            >
+              <img src={item.src} alt={item.title} loading="lazy" />
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="mt-5 text-center">
+        <button type="button" class="load-more" data-load-more>Load More</button>
+        <p class="end-text hidden" data-end>You’ve reached the end of the list</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" data-lightbox-modal hidden>
+    <button type="button" class="lb-close" aria-label="Close">×</button>
+    <img alt="" />
+  </div>
+</section>
+
+<style>
+  .filter-btn {
+    padding: 9.45px 13.5px;
+    font-size: 13.5px;
+    line-height: 18.9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #212121;
+    opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .filter-btn:hover,
+  .filter-btn.active {
+    opacity: 1;
+    color: #000;
+  }
+  .grid-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+  @media (max-width: 767px) {
+    .grid-items {
+      grid-template-columns: 1fr;
+    }
+  }
+  .tile {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #f3f3f3;
+  }
+  .tile[hidden] {
+    display: none;
+  }
+  .tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .tile:hover img {
+    transform: scale(1.04);
+  }
+  .load-more {
+    padding: 9.45px 17.55px;
+    font-size: 13.5px;
+    line-height: 18.9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #6c7781;
+    background: #f7f7f7;
+    border-radius: 5px;
+    transition: background 0.2s;
+  }
+  .load-more:hover {
+    background: #eee;
+  }
+  .end-text {
+    font-size: 13.5px;
+    color: #6c7781;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.85);
+  }
+  .lightbox[hidden] {
+    display: none;
+  }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .lb-close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 40px;
+    line-height: 1;
+    color: #fff;
+  }
+</style>
+
+<script>
+  const PER_PAGE = 6;
+
+  document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((gallery) => {
+    const tiles = [...gallery.querySelectorAll<HTMLElement>(".tile")];
+    const filters = [...gallery.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+    const loadMore = gallery.querySelector<HTMLButtonElement>("[data-load-more]")!;
+    const endText = gallery.querySelector<HTMLElement>("[data-end]")!;
+    let filter = "all";
+    let shown = PER_PAGE;
+
+    const render = () => {
+      const matching = tiles.filter((t) => filter === "all" || t.dataset.category === filter);
+      tiles.forEach((t) => (t.hidden = true));
+      matching.slice(0, shown).forEach((t) => (t.hidden = false));
+      const done = shown >= matching.length;
+      loadMore.hidden = done;
+      endText.classList.toggle("hidden", !done || filter !== "all");
+    };
+
+    filters.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        filter = btn.dataset.filter ?? "all";
+        shown = PER_PAGE;
+        filters.forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", String(b === btn));
+        });
+        render();
+      }),
+    );
+
+    loadMore.addEventListener("click", () => {
+      shown += PER_PAGE;
+      render();
+    });
+
+    render();
+  });
+
+  // Simple lightbox for gallery images
+  const modal = document.querySelector<HTMLElement>("[data-lightbox-modal]");
+  const modalImg = modal?.querySelector("img");
+  document.querySelectorAll<HTMLAnchorElement>("[data-lightbox]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      if (!modal || !modalImg) return;
+      e.preventDefault();
+      modalImg.src = a.href;
+      modal.hidden = false;
+    }),
+  );
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal || (e.target as HTMLElement).classList.contains("lb-close")) modal.hidden = true;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal) modal.hidden = true;
+  });
+</script>

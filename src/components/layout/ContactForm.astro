@@ -1,0 +1,75 @@
+---
+/**
+ * "Get In Touch" form (was Ninja Forms on WordPress).
+ * UI only for now: the team will connect it to their form system later.
+ * Set `action` (or handle the submit event) when the endpoint is ready.
+ */
+interface Props {
+  action?: string;
+}
+const { action } = Astro.props;
+
+const fields = [
+  { name: "name", label: "Name", type: "text", required: true, autocomplete: "name" },
+  { name: "email", label: "Email", type: "email", required: true, autocomplete: "email" },
+  { name: "phone", label: "Contact Number", type: "tel", required: true, autocomplete: "tel" },
+  { name: "subject", label: "Subject", type: "text", required: false, autocomplete: "off" },
+];
+---
+
+<form class="contact-form mt-[87px]" method="post" action={action} data-form="get-in-touch">
+  {
+    fields.map((f) => (
+      <div class="mb-[25px]">
+        <label for={`gt-${f.name}`} class="sr-only">
+          {f.label}
+        </label>
+        <input
+          id={`gt-${f.name}`}
+          name={f.name}
+          type={f.type}
+          placeholder={f.label}
+          required={f.required}
+          autocomplete={f.autocomplete}
+          class="field h-[50px]"
+        />
+      </div>
+    ))
+  }
+  <div class="mb-[31px]">
+    <label for="gt-message" class="sr-only">Message</label>
+    <textarea id="gt-message" name="message" placeholder="Message" required class="field h-[200px] resize-y"></textarea>
+  </div>
+  <button
+    type="submit"
+    class="rounded-[4px] bg-btn-dark px-[28px] py-[14px] font-montserrat text-[15px] leading-[21px] font-semibold text-white capitalize transition-opacity hover:opacity-90"
+  >
+    Submit
+  </button>
+</form>
+
+<style>
+  .field {
+    display: block;
+    width: calc(100% - 10px);
+    margin-left: 5px;
+    padding: 12px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #6b6b6b;
+    background: transparent;
+    border: 0;
+    border-bottom: 1.6px solid #ff0000;
+    border-radius: 0;
+  }
+  .field::placeholder {
+    color: #6b6b6b;
+    opacity: 1;
+  }
+  .field:focus {
+    outline: none;
+  }
+  button[type="submit"] {
+    margin-left: 5px;
+  }
+</style>

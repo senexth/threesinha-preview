@@ -1,0 +1,41 @@
+---
+/** Elementor "icon list" with address / phone / fax / email lines. */
+import type { ContactLine } from "../../data/branches";
+import ContactIcon from "./ContactIcon.astro";
+
+interface Props {
+  lines: ContactLine[];
+  fontSize?: string;
+  iconSize?: string;
+  iconColor?: string;
+  /** fixed line height (Branch Network cards use 24px) */
+  lineHeight?: string;
+  class?: string;
+}
+const { lines, fontSize, iconSize = "14px", iconColor = "#212121", lineHeight, class: className } = Astro.props;
+
+const toHref = (l: ContactLine) => {
+  const text = l.html.replace(/<[^>]+>/g, "").trim();
+  if (l.icon === "email") return `mailto:${text}`;
+  if (l.icon === "phone") return `tel:${text.replace(/[^\d+]/g, "")}`;
+  return undefined;
+};
+---
+
+<ul class:list={["contact-list", { "text-[15px] max-md:text-[13.68px]": !fontSize }, className]} style={fontSize ? `font-size:${fontSize}` : undefined}>
+  {
+    lines.map((l) => {
+      const href = toHref(l);
+      return (
+        <li class="flex items-center leading-[1.6]" style={lineHeight ? `line-height:${lineHeight}` : undefined}>
+          <ContactIcon name={l.icon} color={iconColor} size={iconSize} />
+          {href ? (
+            <a href={href} class="pl-[5px] text-ink" set:html={l.html} />
+          ) : (
+            <span class="pl-[5px]" set:html={l.html} />
+          )}
+        </li>
+      );
+    })
+  }
+</ul>

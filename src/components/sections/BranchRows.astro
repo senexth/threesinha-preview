@@ -1,0 +1,36 @@
+---
+/** Branch details with a Google map, alternating left/right (About + Contact Us pages). */
+import { branchRows, googleMapEmbed } from "../../data/branches";
+import ContactList from "../ui/ContactList.astro";
+
+interface Props {
+  iconSize?: string;
+  /** Contact Us uses 50px around the text on phones, About uses 10px */
+  mobileTextPad?: 10 | 50;
+}
+const { iconSize = "14px", mobileTextPad = 50 } = Astro.props;
+---
+
+<div class="branch-rows">
+  {
+    branchRows.map((b, i) => (
+      <div class:list={["flex flex-col md:min-h-[320px] md:flex-row", { "md:flex-row-reverse": i % 2 === 1 }]}>
+        <div class:list={["w-full md:w-1/2 md:p-[10px]", mobileTextPad === 50 ? "p-[50px]" : "p-[10px]"]}>
+          <h3 class="mb-5 font-montserrat text-[20px] leading-[1.3] font-medium text-heading md:text-[19px]">{b.name}</h3>
+          <ContactList lines={b.lines} iconSize={iconSize} />
+        </div>
+        <div class="w-full p-[10px] md:w-1/2">
+          {b.mapQuery && (
+            <iframe
+              src={googleMapEmbed(b.mapQuery)}
+              title={b.mapQuery}
+              aria-label={b.mapQuery}
+              loading="lazy"
+              class="block h-[300px] w-full border-0"
+            />
+          )}
+        </div>
+      </div>
+    ))
+  }
+</div>

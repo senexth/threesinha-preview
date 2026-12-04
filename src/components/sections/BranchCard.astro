@@ -1,0 +1,55 @@
+---
+/**
+ * Branch Network card: red left border, shadow, details + branch photo.
+ * Desktop: details left, photo right. Mobile: details on top, 200px photo below.
+ */
+import type { BranchCard } from "../../data/branches";
+import ContactList from "../ui/ContactList.astro";
+
+interface Props {
+  branch: BranchCard;
+  class?: string;
+}
+const { branch, class: className } = Astro.props;
+---
+
+<article
+  class:list={[
+    "branch-card flex flex-col border-l-4 border-brand shadow-[0_0_10px_0_rgba(0,0,0,0.5)] md:flex-row",
+    className,
+  ]}
+  style={`--card-fs:${branch.fontSize ?? "12.75px"}`}
+>
+  <div class="w-full px-[13.68px] py-[27.36px] md:w-1/2 md:px-[15px] md:py-[30px]">
+    <h5 class="mb-5 font-montserrat text-[15px] leading-[18px] font-bold text-heading">{branch.name}</h5>
+    <div class="card-list">
+      <ContactList lines={branch.lines} iconColor={branch.iconColor ?? "#cb0000"} />
+    </div>
+    {branch.extraSpace && <div style={`height:${branch.extraSpace}px`} aria-hidden="true" />}
+  </div>
+  <div
+    class="h-[200px] w-full bg-cover md:h-auto md:min-h-[50px] md:w-1/2"
+    style={`background-image:url('${branch.image}');background-position:50% 100%`}
+    role="img"
+    aria-label={`${branch.name} branch`}
+  >
+  </div>
+</article>
+
+<style>
+  /* Elementor icon list inside the cards: 12.75px / 24px on desktop, 11.6px / 21.9px on phones */
+  .card-list :global(.contact-list) {
+    font-size: var(--card-fs);
+  }
+  .card-list :global(li) {
+    line-height: 24px !important;
+  }
+  @media (max-width: 767px) {
+    .card-list :global(.contact-list) {
+      font-size: 11.628px;
+    }
+    .card-list :global(li) {
+      line-height: 21.888px !important;
+    }
+  }
+</style>

@@ -1,0 +1,204 @@
+---
+/**
+ * YouTube video grid (replaces the Smash Balloon "YouTube Feed" plugin).
+ * Latest videos are read from the channel's public RSS feed at build time,
+ * so a new build picks up new videos. If the feed can't be reached, the
+ * saved fallback list is used.
+ */
+import { youtubeChannel } from "../../data/about";
+
+const PER_PAGE = 9;
+
+async function loadVideos(): Promise<string[]> {
+  try {
+    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${youtubeChannel.id}`, {
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    const xml = await res.text();
+    const ids = [...xml.matchAll(/<yt:videoId>([^<]+)<\/yt:videoId>/g)].map((m) => m[1]);
+    return ids.length ? ids : youtubeChannel.fallbackVideos;
+  } catch {
+    return youtubeChannel.fallbackVideos;
+  }
+}
+
+const videos = await loadVideos();
+---
+
+<div class="yt-feed" data-yt-feed>
+  <div class="yt-grid">
+    {
+      videos.map((id, i) => (
+        <div class="yt-item" hidden={i >= PER_PAGE}>
+          <button type="button" class="yt-thumb" data-video={id} aria-label="Play video">
+            <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
+            <span class="yt-play" aria-hidden="true">
+              <svg viewBox="0 0 576 512" width="57" height="50">
+                <path
+                  fill="rgba(0,0,0,0.75)"
+                  d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305z"
+                />
+                <path fill="#fff" d="M232.145 337.591V175.185l142.739 81.205-142.739 81.201z" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="yt-footer">
+    {
+      videos.length > PER_PAGE && (
+        <button type="button" class="yt-load" data-yt-more>
+          Load More...
+        </button>
+      )
+    }
+    <a class="yt-subscribe" href={youtubeChannel.url} target="_blank" rel="noopener">
+      <svg viewBox="0 0 576 512" width="16" height="14" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"
+        />
+      </svg>
+      Subscribe
+    </a>
+  </div>
+
+  <div class="yt-modal" data-yt-modal hidden>
+    <button type="button" class="yt-close" aria-label="Close">×</button>
+    <div class="yt-frame"></div>
+  </div>
+</div>
+
+<style>
+  .yt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 5px;
+  }
+  @media (max-width: 767px) {
+    .yt-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .yt-item {
+    padding: 5px;
+  }
+  .yt-item[hidden] {
+    display: none;
+  }
+  .yt-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 380 / 213;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .yt-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s;
+  }
+  .yt-thumb:hover img {
+    opacity: 0.85;
+  }
+  .yt-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+  }
+  .yt-footer {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  .yt-load,
+  .yt-subscribe {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 5px;
+    padding: 7px 14px;
+    font-size: 13px;
+    line-height: 19.5px;
+    color: #fff;
+    border-radius: 4px;
+    transition: opacity 0.2s;
+  }
+  .yt-load {
+    font-family: var(--font-montserrat);
+    font-weight: 700;
+    background: #333;
+  }
+  .yt-subscribe {
+    background: #408bd1;
+  }
+  .yt-load:hover,
+  .yt-subscribe:hover {
+    opacity: 0.85;
+  }
+  .yt-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.85);
+  }
+  .yt-modal[hidden] {
+    display: none;
+  }
+  .yt-frame {
+    width: min(960px, 100%);
+    aspect-ratio: 16 / 9;
+  }
+  .yt-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .yt-close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 40px;
+    line-height: 1;
+    color: #fff;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-yt-feed]").forEach((feed) => {
+    const more = feed.querySelector<HTMLButtonElement>("[data-yt-more]");
+    more?.addEventListener("click", () => {
+      const hidden = [...feed.querySelectorAll<HTMLElement>(".yt-item[hidden]")];
+      hidden.slice(0, 9).forEach((el) => (el.hidden = false));
+      if (hidden.length <= 9) more.remove();
+    });
+
+    const modal = feed.querySelector<HTMLElement>("[data-yt-modal]")!;
+    const frame = modal.querySelector<HTMLElement>(".yt-frame")!;
+    const close = () => {
+      modal.hidden = true;
+      frame.innerHTML = "";
+    };
+    feed.querySelectorAll<HTMLButtonElement>("[data-video]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        frame.innerHTML = `<iframe src="https://www.youtube.com/embed/${btn.dataset.video}?autoplay=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+        modal.hidden = false;
+      }),
+    );
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal || (e.target as HTMLElement).classList.contains("yt-close")) close();
+    });
+    document.addEventListener("keydown", (e) => e.key === "Escape" && close());
+  });
+</script>

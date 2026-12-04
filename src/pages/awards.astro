@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageTitle from "../components/ui/PageTitle.astro";
+import AwardGroups from "../components/sections/AwardGroups.astro";
+import { awardGroups } from "../data/awards";
+---
+
+<BaseLayout title="Awards - Three Sinha">
+  <PageTitle title="Awards" />
+  <section class="bg-[#f6f6f6] py-[50px]">
+    <div class="container-boxed py-[10px]">
+      <div class="pt-[50px] max-md:pt-0">
+        <AwardGroups groups={awardGroups} groupGap={50} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
