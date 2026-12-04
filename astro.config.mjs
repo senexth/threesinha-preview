@@ -1,7 +1,70 @@
 // @ts-check
+import fs from "node:fs";
+import path from "node:path";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+
+/**
+ * Dev-only helper used once to import the product pages from the old WordPress site.
+ *  GET  /__proxy?u=<url>  -> fetches a threesinha.lk page server-side (so the browser sees it as same-origin)
+ *  GET  /__receive        -> page that loads scripts/extract-browser.js; run window.__run(urls) there
+ *  POST /__save-extract   -> writes the extracted data to scripts/products-extract.json
+ * It is never part of the production build.
+ */
+function extractReceiver() {
+  return {
+    name: "extract-receiver",
+    apply: /** @type {const} */ ("serve"),
+    configureServer(server) {
+      server.middlewares.use("/__proxy", async (req, res) => {
+        try {
+          const u = new URL(req.url || "", "http://x").searchParams.get("u") || "";
+          if (!u.startsWith("https://threesinha.lk/")) { res.statusCode = 400; return res.end("bad url"); }
+          const r = await fetch(u, { headers: { "user-agent": "Mozilla/5.0" } });
+          let html = await r.text();
+          html = html.replace(/<head([^>]*)>/i, `<head$1><base href="${u}">`);
+          res.setHeader("Content-Type", "text/html; charset=utf-8");
+          res.end(html);
+        } catch (e) {
+          res.statusCode = 500;
+          res.end(String(e));
+        }
+      });
+      server.middlewares.use("/__receive", (_req, res) => {
+        const tools = fs.readFileSync(path.resolve("scripts/extract-browser.js"), "utf8");
+        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        res.end(`<!doctype html><title>receiver</title><p id="s">ready</p><script>${tools}
+          window.__run = async (urls) => {
+            const s = document.getElementById("s");
+            const all = [];
+            for (const [i, url] of urls.entries()) {
+              s.textContent = (i + 1) + " / " + urls.length + " " + url;
+              const [r] = await window.__extract(["/__proxy?u=" + encodeURIComponent(url)], { wait: 1500 });
+              r.url = url;
+              all.push(r.error ? r : window.__compact(r));
+            }
+            const body = JSON.stringify(all);
+            const res = await fetch("/__save-extract", { method: "POST", body });
+            s.textContent = "saved: " + (await res.text()) + ", errors: " + all.filter((r) => r.error).length;
+            return s.textContent;
+          };
+        </script>`);
+      });
+      server.middlewares.use("/__save-extract", (req, res) => {
+        if (req.method !== "POST") return res.end("POST only");
+        const chunks = [];
+        req.on("data", (c) => chunks.push(c));
+        req.on("end", () => {
+          const file = path.resolve("scripts/products-extract.json");
+          fs.mkdirSync(path.dirname(file), { recursive: true });
+          fs.writeFileSync(file, Buffer.concat(chunks));
+          res.end(String(fs.statSync(file).size) + " bytes");
+        });
+      });
+    },
+  };
+}
 
 export default defineConfig({
   site: "https://threesinha.lk",
@@ -10,6 +73,6 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [sitemap()],
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), extractReceiver()],
   },
 });

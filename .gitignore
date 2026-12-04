@@ -8,3 +8,6 @@ dist/
 
 # WordPress export contains form submissions (personal data) - never commit it
 *.WordPress.*.xml
+
+# one-off import data from the old site
+scripts/products-extract.json

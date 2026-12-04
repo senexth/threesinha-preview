@@ -1,0 +1,113 @@
+---
+/**
+ * Product pages (and a few product-style pages), generated from the data in
+ * src/data/pages/*.json — see scripts/import-pages.mjs for how it is made.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "@fortawesome/fontawesome-free/css/all.min.css";
+import openSans400 from "@fontsource/open-sans/files/open-sans-latin-400-normal.woff2?url";
+import montserrat500 from "@fontsource/montserrat/files/montserrat-latin-500-normal.woff2?url";
+import montserrat700 from "@fontsource/montserrat/files/montserrat-latin-700-normal.woff2?url";
+
+interface ImportedPage {
+  path: string;
+  title: string;
+  description: string;
+  ogImage: string;
+  html: string;
+  css: string;
+}
+
+export function getStaticPaths() {
+  const files = import.meta.glob<ImportedPage>("../data/pages/*.json", { eager: true, import: "default" });
+  return Object.values(files).map((page) => ({
+    params: { path: page.path },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props as { page: ImportedPage };
+
+// The old product pages only loaded Open Sans 400 and Montserrat 500 / 700,
+// so bold Open Sans was faked by the browser and Montserrat 600 showed as 700.
+// Using the same limited set keeps the text exactly the same width.
+const fonts = `
+@font-face{font-family:"ip-open-sans";font-weight:400;font-display:swap;src:url(${openSans400}) format("woff2")}
+@font-face{font-family:"ip-montserrat";font-weight:500;font-display:swap;src:url(${montserrat500}) format("woff2")}
+@font-face{font-family:"ip-montserrat";font-weight:700;font-display:swap;src:url(${montserrat700}) format("woff2")}
+`;
+const css = fonts + page.css.replace(/"Open Sans"/g, '"ip-open-sans"').replace(/Montserrat/g, "ip-montserrat");
+---
+
+<BaseLayout title={page.title} description={page.description || undefined} image={page.ogImage || undefined}>
+  <Fragment slot="head">
+    <style set:html={css} is:inline></style>
+  </Fragment>
+  <div class="ip" set:html={page.html} />
+  <div class="ip-lightbox" data-ip-lightbox hidden>
+    <button type="button" class="ip-lightbox-close" aria-label="Close">×</button>
+    <img alt="" />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  /* links take their colour from the captured styles, not from the site default */
+  .ip {
+    display: flow-root;
+    /* Tailwind sets 4; the old site used the browser default */
+    tab-size: 8;
+  }
+  .ip a {
+    color: inherit;
+  }
+  .ip img {
+    max-width: 100%;
+  }
+  .ip-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.85);
+  }
+  .ip-lightbox[hidden] {
+    display: none;
+  }
+  .ip-lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .ip-lightbox-close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 40px;
+    line-height: 1;
+    color: #fff;
+  }
+</style>
+
+<script>
+  // Images that linked to a bigger version open in a lightbox (Elementor did the same)
+  const box = document.querySelector<HTMLElement>("[data-ip-lightbox]");
+  const boxImg = box?.querySelector("img");
+  document.querySelectorAll<HTMLAnchorElement>(".ip a[href]").forEach((a) => {
+    if (!/\.(jpe?g|png|webp|avif|gif)(\?.*)?$/i.test(a.getAttribute("href") ?? "")) return;
+    a.addEventListener("click", (e) => {
+      if (!box || !boxImg) return;
+      e.preventDefault();
+      boxImg.src = a.href;
+      box.hidden = false;
+    });
+  });
+  box?.addEventListener("click", (e) => {
+    if (e.target === box || (e.target as HTMLElement).classList.contains("ip-lightbox-close")) box.hidden = true;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && box) box.hidden = true;
+  });
+</script>
