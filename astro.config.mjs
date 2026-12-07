@@ -91,7 +91,9 @@ function extractReceiver() {
         const chunks = [];
         req.on("data", (c) => chunks.push(c));
         req.on("end", () => {
-          const file = path.resolve("scripts/products-extract.json");
+          const name = new URL(req.url || "", "http://x").searchParams.get("name") || "products-extract";
+          if (!/^[a-z0-9-]+$/.test(name)) return res.end("bad name");
+          const file = path.resolve(`scripts/${name}.json`);
           fs.mkdirSync(path.dirname(file), { recursive: true });
           fs.writeFileSync(file, Buffer.concat(chunks));
           res.end(String(fs.statSync(file).size) + " bytes");
@@ -107,6 +109,10 @@ export default defineConfig({
   // WordPress URLs end with a slash (/about/), keep them identical for SEO
   trailingSlash: "always",
   integrations: [sitemap()],
+  // old WordPress addresses that moved
+  redirects: {
+    "/blog": "/blogs/",
+  },
   vite: {
     plugins: [tailwindcss(), extractReceiver()],
   },

@@ -1,0 +1,20 @@
+---
+/**
+ * The old WordPress pages that weren't built with Elementor only loaded
+ * Open Sans 400 and Montserrat 500 / 700. The browser then fakes bold
+ * Open Sans and shows Montserrat 600 as 700.
+ * Pages copied from those use the font names "ip-open-sans" / "ip-montserrat"
+ * so the text keeps exactly the same width.
+ */
+import openSans400 from "@fontsource/open-sans/files/open-sans-latin-400-normal.woff2?url";
+import montserrat500 from "@fontsource/montserrat/files/montserrat-latin-500-normal.woff2?url";
+import montserrat700 from "@fontsource/montserrat/files/montserrat-latin-700-normal.woff2?url";
+
+const css = `
+@font-face{font-family:"ip-open-sans";font-weight:400;font-display:swap;src:url(${openSans400}) format("woff2")}
+@font-face{font-family:"ip-montserrat";font-weight:500;font-display:swap;src:url(${montserrat500}) format("woff2")}
+@font-face{font-family:"ip-montserrat";font-weight:700;font-display:swap;src:url(${montserrat700}) format("woff2")}
+`;
+---
+
+<style set:html={css} is:inline></style>

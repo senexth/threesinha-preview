@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Welder",
+    "slug": "welder",
+    "location": "Kottawa",
+    "jobType": "Full Time",
+    "closingDate": "2026-12-31",
+    "summary": "Experienced welder for roller door and gate fabrication.",
+    "description": "Sample job description.\n\n- At least 2 years of experience\n- Able to read drawings"
+  },
+  {
+    "title": "Driver",
+    "slug": "driver",
+    "location": "Kottawa",
+    "jobType": "Full Time",
+    "closingDate": "2026-12-31",
+    "summary": "Driver with a valid heavy vehicle licence.",
+    "description": "Sample job description.\n\n- Valid heavy vehicle licence\n- Knowledge of Colombo and suburbs"
+  },
+  {
+    "title": "Helper",
+    "slug": "helper",
+    "location": "Kottawa",
+    "jobType": "Full Time",
+    "closingDate": "2026-12-31",
+    "summary": "Helper for the installation team.",
+    "description": "Sample job description."
+  }
+]

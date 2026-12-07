@@ -5,9 +5,7 @@
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "@fortawesome/fontawesome-free/css/all.min.css";
-import openSans400 from "@fontsource/open-sans/files/open-sans-latin-400-normal.woff2?url";
-import montserrat500 from "@fontsource/montserrat/files/montserrat-latin-500-normal.woff2?url";
-import montserrat700 from "@fontsource/montserrat/files/montserrat-latin-700-normal.woff2?url";
+import LegacyFonts from "../components/ui/LegacyFonts.astro";
 
 interface ImportedPage {
   path: string;
@@ -28,19 +26,13 @@ export function getStaticPaths() {
 
 const { page } = Astro.props as { page: ImportedPage };
 
-// The old product pages only loaded Open Sans 400 and Montserrat 500 / 700,
-// so bold Open Sans was faked by the browser and Montserrat 600 showed as 700.
-// Using the same limited set keeps the text exactly the same width.
-const fonts = `
-@font-face{font-family:"ip-open-sans";font-weight:400;font-display:swap;src:url(${openSans400}) format("woff2")}
-@font-face{font-family:"ip-montserrat";font-weight:500;font-display:swap;src:url(${montserrat500}) format("woff2")}
-@font-face{font-family:"ip-montserrat";font-weight:700;font-display:swap;src:url(${montserrat700}) format("woff2")}
-`;
-const css = fonts + page.css.replace(/"Open Sans"/g, '"ip-open-sans"').replace(/Montserrat/g, "ip-montserrat");
+// The old pages only loaded a few font weights; see LegacyFonts.astro
+const css = page.css.replace(/"Open Sans"/g, '"ip-open-sans"').replace(/Montserrat/g, "ip-montserrat");
 ---
 
 <BaseLayout title={page.title} description={page.description || undefined} image={page.ogImage || undefined}>
   <Fragment slot="head">
+    <LegacyFonts />
     <style set:html={css} is:inline></style>
   </Fragment>
   <div class="ip" set:html={page.html} />

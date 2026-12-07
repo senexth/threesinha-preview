@@ -356,7 +356,7 @@ export const mainNav: NavItem[] = [
     "children": [
       {
         "label": "Blog",
-        "href": "/blog/"
+        "href": "/blogs/"
       },
       {
         "label": "Events",
