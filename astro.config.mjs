@@ -10,6 +10,7 @@ import tailwindcss from "@tailwindcss/vite";
  *  GET  /__proxy?u=<url>  -> fetches a threesinha.lk page server-side (so the browser sees it as same-origin)
  *  GET  /__receive        -> page that loads scripts/extract-browser.js; run window.__run(urls) there
  *  POST /__save-extract   -> writes the extracted data to scripts/products-extract.json
+ *  POST /__fetch-media    -> downloads the listed images into public/uploads/
  * It is never part of the production build.
  */
 function extractReceiver() {
@@ -50,6 +51,40 @@ function extractReceiver() {
             return s.textContent;
           };
         </script>`);
+      });
+      // POST a list of https://threesinha.lk/wp-content/uploads/... URLs (one per line);
+      // each file is saved to public/uploads/<same path>. Files already there are skipped.
+      server.middlewares.use("/__fetch-media", (req, res) => {
+        if (req.method !== "POST") return res.end("POST only");
+        let body = "";
+        req.on("data", (c) => (body += c));
+        req.on("end", async () => {
+          const urls = body.split("\n").map((u) => u.trim()).filter((u) => u.startsWith("https://threesinha.lk/wp-content/uploads/"));
+          const failed = [];
+          let saved = 0, skipped = 0;
+          const queue = [...urls];
+          const worker = async () => {
+            while (queue.length) {
+              const u = queue.shift();
+              const rel = decodeURIComponent(new URL(u).pathname.replace("/wp-content/uploads/", ""));
+              const file = path.resolve("public/uploads", rel);
+              if (!file.startsWith(path.resolve("public/uploads"))) { failed.push(u + " (bad path)"); continue; }
+              if (fs.existsSync(file)) { skipped++; continue; }
+              try {
+                const r = await fetch(u, { headers: { "user-agent": "Mozilla/5.0" } });
+                if (!r.ok) { failed.push(u + " (" + r.status + ")"); continue; }
+                fs.mkdirSync(path.dirname(file), { recursive: true });
+                fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
+                saved++;
+              } catch (e) {
+                failed.push(u + " (" + e + ")");
+              }
+            }
+          };
+          await Promise.all(Array.from({ length: 6 }, worker));
+          res.setHeader("Content-Type", "application/json");
+          res.end(JSON.stringify({ total: urls.length, saved, skipped, failed }));
+        });
       });
       server.middlewares.use("/__save-extract", (req, res) => {
         if (req.method !== "POST") return res.end("POST only");

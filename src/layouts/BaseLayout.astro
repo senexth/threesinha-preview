@@ -13,7 +13,7 @@ interface Props {
 const {
   title,
   description = "Three Sinha Group constantly strives hard to be the most creative and sustainable solution provider in our lines of business.",
-  image = "https://threesinha.lk/wp-content/uploads/2020/02/three-sinha-logo.avif",
+  image = "/uploads/2020/02/three-sinha-logo.avif",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -33,7 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={new URL(image, Astro.site).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" />
     <slot name="head" />

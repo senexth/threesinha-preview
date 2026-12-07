@@ -199,6 +199,8 @@ function convertHtml(html, styles) {
       if (cls) return `<${tag}${attrs.replace(cls[0], ` class="n${n} ${cls[1]}"`)}`;
       return `<${tag}${attrs} class="n${n}"`;
     })
+    // images come from our own copy of wp-content/uploads
+    .replace(/https?:\/\/threesinha\.lk\/wp-content\/uploads\//g, "/uploads/")
     // internal page links become relative
     .replace(/href="https:\/\/threesinha\.lk(\/(?!wp-content)[^"]*)"/g, 'href="$1"')
     .replace(/<!--[\s\S]*?-->/g, "");
@@ -214,7 +216,7 @@ for (const p of pages) {
   }
   const urlPath = new URL(p.url).pathname.replace(/^\/|\/$/g, "");
   const { html, tags, parents, info } = convertHtml(p.html, p.styles);
-  const css = buildCss(p.styles, tags, parents, info);
+  const css = buildCss(p.styles, tags, parents, info).replace(/https?:\/\/threesinha\.lk\/wp-content\/uploads\//g, "/uploads/");
   const file = path.join(OUT_DIR, urlPath.replace(/\//g, "__") + ".json");
   fs.writeFileSync(
     file,
@@ -223,7 +225,7 @@ for (const p of pages) {
         path: urlPath,
         title: p.title,
         description: p.description,
-        ogImage: p.ogImage,
+        ogImage: (p.ogImage || "").replace(/^https?:\/\/threesinha\.lk\/wp-content\/uploads\//, "/uploads/"),
         html,
         css,
       },

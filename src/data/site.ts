@@ -1,10 +1,9 @@
 /**
  * Media base URL.
- * Images still load from the live WordPress uploads folder for now.
- * Once we have the wp-content/uploads zip, copy it to /public/uploads
- * and change this to "/uploads".
+ * Images are copies of the old WordPress wp-content/uploads files, kept in
+ * /public/uploads with the same folder structure.
  */
-export const MEDIA_BASE = "https://threesinha.lk/wp-content/uploads";
+export const MEDIA_BASE = "/uploads";
 
 /** Build a media URL from a path relative to wp-content/uploads */
 export const media = (path: string) => `${MEDIA_BASE}/${path.replace(/^\/+/, "")}`;
