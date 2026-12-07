@@ -11,3 +11,8 @@ dist/
 
 # one-off import data from the old site
 scripts/products-extract.json
+scripts/.careers-raw/
+scripts/careers-snapshot.json
+scripts/careers-extract.json
+scripts/jobs-extract.json
+scripts/posts-extract.json

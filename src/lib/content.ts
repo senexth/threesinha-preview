@@ -63,6 +63,8 @@ export interface Job {
   slug: string;
   location?: string | null;
   jobType?: string | null;
+  /** when the job was posted, e.g. "2026-12-01T12:09:24" */
+  postedDate?: string | null;
   closingDate?: string | null;
   summary?: string | null;
   description?: string | null;
@@ -162,4 +164,26 @@ export function markdown(md?: string | null): string {
 export function eventPath(e: Pick<Event, "date" | "slug">): string {
   const [y, m, d] = e.date.slice(0, 10).split("-");
   return `/${y}/${m}/${d}/${e.slug}/`;
+}
+
+/** "Posted 6 days ago" (same wording as the old WordPress job board) */
+export function postedAgo(iso?: string | null, now = Date.now()): string {
+  if (!iso) return "";
+  const secs = Math.max(1, Math.round((now - new Date(iso).getTime()) / 1000));
+  const steps: [number, string][] = [
+    [60 * 60, "min"],
+    [24 * 60 * 60, "hour"],
+    [7 * 24 * 60 * 60, "day"],
+    [30 * 24 * 60 * 60, "week"],
+    [365 * 24 * 60 * 60, "month"],
+  ];
+  const sizes = [60, 60 * 60, 24 * 60 * 60, 7 * 24 * 60 * 60, 30 * 24 * 60 * 60];
+  for (let i = 0; i < steps.length; i++) {
+    if (secs < steps[i][0]) {
+      const n = Math.max(1, Math.round(secs / sizes[i]));
+      return `Posted ${n} ${steps[i][1]}${n > 1 ? "s" : ""} ago`;
+    }
+  }
+  const years = Math.max(1, Math.round(secs / (365 * 24 * 60 * 60)));
+  return `Posted ${years} year${years > 1 ? "s" : ""} ago`;
 }

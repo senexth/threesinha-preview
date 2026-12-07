@@ -1,29 +1,952 @@
 [
   {
-    "title": "Welder",
-    "slug": "welder",
-    "location": "Kottawa",
+    "title": "ACCOUNT ASSISTANT",
+    "slug": "account-assistant",
+    "location": "Sri Lanka",
     "jobType": "Full Time",
-    "closingDate": "2026-12-31",
-    "summary": "Experienced welder for roller door and gate fabrication.",
-    "description": "Sample job description.\n\n- At least 2 years of experience\n- Able to read drawings"
+    "postedDate": "2026-12-01T12:09:24",
+    "closingDate": null,
+    "summary": null,
+    "description": null
   },
   {
-    "title": "Driver",
+    "title": "ACCOUNT EXECUTIVE",
+    "slug": "account-executive",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T11:52:04",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ACCOUNTANT",
+    "slug": "accountant",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T11:50:18",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ADMINISTRATIVE SECRETARY",
+    "slug": "administrative-secretary",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T11:53:05",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "AREA SALES COORDINATOR",
+    "slug": "area-sales-coordinator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T11:53:16",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "AREA SALES EXECUTIVES",
+    "slug": "area-sales-executives",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T11:53:27",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ASS. ELECTRONICS ENGINEER",
+    "slug": "ass-electronics-engineer",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T11:54:03",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ASSISTANT ENGINEER",
+    "slug": "assistant-engineer",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T11:54:12",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ASSISTANT FACTORY MANAGER",
+    "slug": "assistant-factory-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T11:54:23",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ASSISTANT HR MANAGER",
+    "slug": "assistant-hr-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T11:54:33",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ASSISTANT MANAGER",
+    "slug": "assistant-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T11:55:04",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ASSISTANT MANAGER (customer service)",
+    "slug": "assistant-manager-customer-service",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T11:54:48",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ASSISTANT OPERATIONS MANAGER",
+    "slug": "assistant-operations-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:01:46",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ASSISTANT SHOWROOM MANAGER",
+    "slug": "assistant-showroom-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:03:30",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "AUTOCAD DRAFTMAN",
+    "slug": "autocad-draftman",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:03:37",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "BRANCH MANAGER",
+    "slug": "branch-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:03:44",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "CALL CENTER ASSISTANT",
+    "slug": "call-center-assistant",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:04:12",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "CALL CENTER COORDINATOR",
+    "slug": "call-center-coordinator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:04:20",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "CALL CENTER OPERATORS",
+    "slug": "call-center-operators",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:04:28",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "COMPUTER OPERATOR",
+    "slug": "computer-operator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:04:36",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "COORDINATOR",
+    "slug": "coordinator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:04:44",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "COST & ESTIMATION OFFICER",
+    "slug": "cost-estimation-officer",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:04:51",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "CUSTOMER CARE EXECUTIVE",
+    "slug": "customer-care-executive",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:04:58",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "CUSTOMER FOLLOW-UP COORDINATOR",
+    "slug": "customer-follow-up-coordinator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:05:06",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "CUSTOMER RELATION EXECUTIVE",
+    "slug": "customer-relation-executive",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:05:17",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "CUSTOMER RELATIONSHIP COORDINATOR",
+    "slug": "customer-relationship-coordinator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:05:27",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "CUSTOMER SERVICE CORDINATOR",
+    "slug": "customer-service-cordinator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:05:38",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "CUSTOMER SERVICE EXECUTIVE",
+    "slug": "customer-service-executive",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:05:45",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "DATA ENTRY CLARK",
+    "slug": "data-entry-clark",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-01T12:05:55",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "DRAFTMAN",
+    "slug": "draftman",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:36:06",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "DRIVER",
     "slug": "driver",
-    "location": "Kottawa",
+    "location": null,
     "jobType": "Full Time",
-    "closingDate": "2026-12-31",
-    "summary": "Driver with a valid heavy vehicle licence.",
-    "description": "Sample job description.\n\n- Valid heavy vehicle licence\n- Knowledge of Colombo and suburbs"
+    "postedDate": "2026-12-02T04:54:26",
+    "closingDate": null,
+    "summary": null,
+    "description": null
   },
   {
-    "title": "Helper",
-    "slug": "helper",
-    "location": "Kottawa",
+    "title": "ELECTRICAL ENGINEER",
+    "slug": "electrical-engineer",
+    "location": "Sri Lanka",
     "jobType": "Full Time",
-    "closingDate": "2026-12-31",
-    "summary": "Helper for the installation team.",
-    "description": "Sample job description."
+    "postedDate": "2026-12-02T03:36:47",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ELECTRICAL ENGINEER & TECHNICIAN INTERN",
+    "slug": "electrical-engineer-technician-intern",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:37:10",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ELECTRICAL ENGINEER TRAINEE",
+    "slug": "electrical-engineer-trainee",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:36:53",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ELECTRICIAN",
+    "slug": "electrician",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:36:15",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ELECTRICIAN TRAINEE",
+    "slug": "electrician-trainee",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:36:26",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ELECTRONIC ENGINEER",
+    "slug": "electronic-engineer",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:36:34",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "ELECTRONIC ENGINEER TRAINEE",
+    "slug": "electronic-engineer-trainee",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:36:42",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "EXECUTIVE SECRETARY",
+    "slug": "executive-secretary",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:41:58",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "FACTORY ENGINEER",
+    "slug": "factory-engineer",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:42:05",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "FACTORY MANAGER",
+    "slug": "factory-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:48:46",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "FOLLOW UP COORDINATOR",
+    "slug": "follow-up-coordinator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:48:50",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "GROWTH & PARTNERSHIPS EXECUTIVE",
+    "slug": "growth-partnerships-executive",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:47:22",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "HELPER",
+    "slug": "helper",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:55:21",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "HR ASSISTANT",
+    "slug": "hr-assistant",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:47:31",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "HR DEVELOPMENT MANAGER",
+    "slug": "hr-development-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:47:40",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "HR EXECUTIVE",
+    "slug": "hr-executive",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:48:00",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "HR MANAGER",
+    "slug": "hr-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:48:08",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "HR RECRUITMENT MANAGER",
+    "slug": "hr-recruitment-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:48:15",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "LABOUR",
+    "slug": "labour",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:54:58",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "MACHINE OPERATOR",
+    "slug": "machine-operator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:52:33",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "MANAGEMENT SUPPORT SPECIALIST",
+    "slug": "management-support-specialist",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:48:22",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "MARKETING COORDINATOR",
+    "slug": "marketing-coordinator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:48:32",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "MARKETING EXECUTIVE",
+    "slug": "marketing-executive",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T03:48:40",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "OPERATION MANAGER MARKETING",
+    "slug": "operation-manager-marketing",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:39:42",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "PRODUCTION COORDINATOR",
+    "slug": "production-coordinator-2",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:40:30",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "PRODUCTION COORDINATOR",
+    "slug": "production-coordinator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:39:49",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "PRODUCTION DELIVERY MANAGER",
+    "slug": "production-delivery-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:39:58",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "PRODUCTION DELIVERY SUPERVISOR",
+    "slug": "production-delivery-supervisor",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:40:08",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "PRODUCTION EXECUTIVE",
+    "slug": "production-executive",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:40:13",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "PRODUCTION MANAGER",
+    "slug": "production-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:40:16",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "PRODUCTION SUPERVISOR",
+    "slug": "production-supervisor",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:40:24",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "PROJECT EXECUTIVES",
+    "slug": "project-executives",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:40:37",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "PROJECT MANAGER",
+    "slug": "project-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:40:44",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "PURCHASING OFFICER",
+    "slug": "purchasing-officer",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:40:52",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "QUANTITY SURVEYOR",
+    "slug": "quantity-surveyor",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:41:00",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "RECRUITMENT EXECUTIVE",
+    "slug": "recruitment-executive",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:41:05",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "RECRUITMENT OFFICER",
+    "slug": "recruitment-officer",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:44:11",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SALES ASSOCIATE",
+    "slug": "sales-associate",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:44:17",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SALES COORDINATOR",
+    "slug": "sales-coordinator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:44:27",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SALES EXECUTIVE",
+    "slug": "sales-executive",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:44:35",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SALES FOLLOW-UP COORDINATOR",
+    "slug": "sales-follow-up-coordinator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:44:40",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SALES MANAGER",
+    "slug": "sales-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:44:46",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SALES OPERATIONS MANAGER",
+    "slug": "sales-operations-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:44:52",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SALES REPRESENTATIVE",
+    "slug": "sales-representative",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:44:56",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SENIOR ACCOUNTANT",
+    "slug": "senior-accountant",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:45:01",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SENIOR ELECTRICAL ENGINEER",
+    "slug": "senior-electrical-engineer",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:45:17",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SENIOR ELECTRONIC ENGINEER",
+    "slug": "senior-electronic-engineer",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:45:23",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SENIOR QUANTITY SURVEYOR",
+    "slug": "senior-quantity-surveyor",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:45:29",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SERVICE COORDINATORS",
+    "slug": "service-coordinators",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:45:35",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SERVICE DELIVERY MANAGER",
+    "slug": "service-delivery-manager",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:45:40",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SHOWROOM COORDINATOR",
+    "slug": "showroom-coordinator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:45:56",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SITE ENGINEER",
+    "slug": "site-engineer",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:48:22",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SITE QUANTITY SURVEYOR",
+    "slug": "site-quantity-surveyor",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:49:20",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SITE SUPERVISOR",
+    "slug": "site-supervisor",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:49:58",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SITE TECHNICAL OFFICER",
+    "slug": "site-technical-officer",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:50:03",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SOCIAL MEDIA COORDINATOR",
+    "slug": "social-media-coordinator",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:50:08",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "SPRAY PAINTER",
+    "slug": "spray-painter",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:53:39",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "STORE KEEPER",
+    "slug": "store-keeper",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:50:12",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "TECHNICAL OFFICER",
+    "slug": "technical-officer",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:50:16",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "TECHNICAL SUPERVISOR",
+    "slug": "technical-supervisor",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:50:20",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "TECHNICIAN",
+    "slug": "technician",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:51:46",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "TRAINEE COORDINATER",
+    "slug": "trainee-coordinater",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:50:23",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "TRAINING SALES OFFICER",
+    "slug": "training-sales-officer",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:51:22",
+    "closingDate": null,
+    "summary": null,
+    "description": null
+  },
+  {
+    "title": "WELDER",
+    "slug": "welder",
+    "location": "Sri Lanka",
+    "jobType": "Full Time",
+    "postedDate": "2026-12-02T04:54:03",
+    "closingDate": null,
+    "summary": null,
+    "description": null
   }
 ]

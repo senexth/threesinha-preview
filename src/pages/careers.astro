@@ -1,0 +1,62 @@
+---
+/**
+ * Careers: same design as the old WordPress page. The job list comes from
+ * src/data/content/jobs.json (or Strapi); each job links to /job/<slug>/.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CareersTemplate from "../components/ui/CareersTemplate.astro";
+import { fetchAll, type Job } from "../lib/content";
+import { careersPage } from "../lib/careers";
+
+const jobs = (await fetchAll<Job>("jobs")).sort((a, b) => a.title.localeCompare(b.title));
+const page = careersPage(jobs);
+---
+
+<BaseLayout title={page.title} description={page.description || undefined}>
+  <CareersTemplate html={page.html} css={page.css} customCss={page.customCss} />
+</BaseLayout>
+
+<script>
+  import { postedAgo } from "../lib/content";
+
+  // "Posted 6 days ago" is worked out when the page is built; refresh it in the browser
+  document.querySelectorAll<HTMLTimeElement>("time[data-posted]").forEach((t) => {
+    t.textContent = postedAgo(t.dateTime);
+  });
+
+  // Search: show only the jobs that match the keywords / location
+  const form = document.querySelector<HTMLFormElement>(".ip-careers form.job_filters");
+  const list = document.querySelector<HTMLUListElement>(".ip-careers ul.job_listings");
+  if (form && list) {
+    const keywords = form.querySelector<HTMLInputElement>('input[name="search_keywords"]');
+    const location = form.querySelector<HTMLInputElement>('input[name="search_location"]');
+    const button = form.querySelector<HTMLInputElement>('.search_submit input[type="submit"]');
+    const items = [...list.querySelectorAll<HTMLLIElement>(":scope > li.job_listing")];
+    const empty = document.createElement("li");
+    empty.className = "no_job_listings_found";
+    empty.textContent = "There are no listings matching your search.";
+    empty.hidden = true;
+    list.append(empty);
+
+    const update = () => {
+      if (button) button.disabled = !(keywords?.value.trim() || location?.value.trim());
+    };
+    form.addEventListener("input", update);
+    update();
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const k = (keywords?.value || "").trim().toLowerCase();
+      const l = (location?.value || "").trim().toLowerCase();
+      let shown = 0;
+      for (const li of items) {
+        const title = li.querySelector("h3")?.textContent?.toLowerCase() || "";
+        const loc = li.querySelector(".location")?.textContent?.toLowerCase() || "";
+        const match = (!k || title.includes(k)) && (!l || loc.includes(l));
+        li.hidden = !match;
+        if (match) shown++;
+      }
+      empty.hidden = shown > 0;
+    });
+  }
+</script>

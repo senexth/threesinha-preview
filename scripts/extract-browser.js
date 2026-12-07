@@ -26,6 +26,8 @@ window.__extract = async function (urls, opts = {}) {
       doc.querySelectorAll(".elementor-invisible").forEach((e) => e.classList.remove("elementor-invisible"));
       doc.querySelectorAll(".animated").forEach((e) => (e.style.animation = "none"));
       doc.querySelectorAll("img[loading=lazy]").forEach((i) => i.removeAttribute("loading"));
+      // optional page-specific changes before measuring (e.g. fill in content loaded by AJAX)
+      if (opts.prepare) await opts.prepare(doc, win);
 
       const root = doc.querySelector("#content .ast-container") || doc.querySelector("#content");
       const els = [root, ...root.querySelectorAll("*")].filter((e) => !["SCRIPT","NOSCRIPT","STYLE","LINK","BR"].includes(e.tagName) && !e.closest("svg *"));
@@ -83,9 +85,10 @@ window.__extract = async function (urls, opts = {}) {
         const isSvgChild = e.closest && e.closest("svg") && e.tagName !== "svg";
         for (const a of [...e.attributes]) {
           const n = a.name.toLowerCase();
+          if (n === "class" && opts.keepClass) continue;
           if (n === "class" && /\bfa[srb]?\b|fa-/.test(a.value)) { e.setAttribute("class", a.value.split(/\s+/).filter((c) => /^fa[srb]?$|^fa-/.test(c)).join(" ")); continue; }
           if (n === "data-src" && e.tagName === "IMG" && !e.getAttribute("src")) { e.setAttribute("src", a.value); }
-          if (!KEEP_ATTR.has(n) && !(isSvgChild)) e.removeAttribute(a.name);
+          if (!KEEP_ATTR.has(n) && !(opts.keepAttrs || []).includes(n) && !(isSvgChild)) e.removeAttribute(a.name);
         }
         if (!isSvgChild) e.setAttribute("data-n", String(i));
       });

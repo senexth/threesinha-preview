@@ -1,0 +1,60 @@
+---
+/**
+ * One job: same design as the old WordPress job page, with the application form.
+ * The form is only the design for now; it will be connected to the team's
+ * form system later.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CareersTemplate from "../../components/ui/CareersTemplate.astro";
+import { fetchAll, type Job } from "../../lib/content";
+import { jobPage } from "../../lib/careers";
+
+export async function getStaticPaths() {
+  const jobs = await fetchAll<Job>("jobs");
+  return jobs.map((job) => ({ params: { slug: job.slug }, props: { job } }));
+}
+
+const { job } = Astro.props as { job: Job };
+const page = jobPage(job);
+---
+
+<BaseLayout title={page.title} description={job.summary || `${job.title} vacancy at Three Sinha Industries.`}>
+  <CareersTemplate html={page.html} css={page.css} customCss={page.customCss} />
+</BaseLayout>
+
+<script>
+  import { postedAgo } from "../../lib/content";
+
+  document.querySelectorAll<HTMLTimeElement>("time[data-posted]").forEach((t) => {
+    t.textContent = postedAgo(t.dateTime);
+  });
+
+  const root = document.querySelector(".ip-careers");
+  const button = root?.querySelector<HTMLInputElement>(".application_button");
+  const details = root?.querySelector<HTMLElement>(".application_details");
+  const form = root?.querySelector<HTMLFormElement>("form");
+
+  // "Apply for job" shows / hides the form; "Cancel Application" hides it
+  button?.addEventListener("click", () => {
+    if (details) details.hidden = !details.hidden;
+  });
+  root?.querySelector(".ts-application-close")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (details) details.hidden = true;
+    button?.scrollIntoView({ block: "center" });
+  });
+
+  // The submit button only works once the privacy box is ticked (same as before)
+  const consent = form?.querySelector<HTMLInputElement>('input[name="privacy-consent"]');
+  const submit = form?.querySelector<HTMLInputElement>('input[type="submit"]');
+  const syncSubmit = () => {
+    if (submit) submit.disabled = !consent?.checked;
+  };
+  consent?.addEventListener("change", syncSubmit);
+  syncSubmit();
+
+  // TODO: connect to the team's form system. Until then nothing is sent.
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+  });
+</script>

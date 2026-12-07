@@ -1,0 +1,30 @@
+---
+/**
+ * Renders a page copied from the old WordPress Careers pages
+ * (see scripts/careers-templates.mjs): the captured layout (.ip rules)
+ * plus the old page's own CSS for hover effects and the "Apply Now" buttons.
+ */
+interface Props {
+  html: string;
+  css: string;
+  customCss: string;
+}
+const { html, css, customCss } = Astro.props;
+---
+
+<style set:html={css} is:inline></style>
+<style set:html={customCss} is:inline></style>
+<div class="ip ip-careers" set:html={html} />
+
+<style is:global>
+  .ip {
+    display: flow-root;
+    tab-size: 8;
+  }
+  .ip img {
+    max-width: 100%;
+  }
+  .ip-careers a {
+    text-decoration: none;
+  }
+</style>

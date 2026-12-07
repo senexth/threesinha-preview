@@ -2,7 +2,8 @@
  * Converts the product-page snapshot (extracted from the live WordPress site)
  * into one JSON file per page in src/data/pages/.
  *
- *   node scripts/import-pages.mjs path/to/products-extract.json
+ *   node scripts/import-pages.mjs path/to/products-extract.json [output folder]
+ *   (default output folder: src/data/pages)
  *
  * Each output file has: path, title, description, ogImage, html, css.
  * html  = the page content markup, with every element given a class "nX"
@@ -13,10 +14,10 @@ import path from "node:path";
 
 const input = process.argv[2];
 if (!input) {
-  console.error("Usage: node scripts/import-pages.mjs <extract.json>");
+  console.error("Usage: node scripts/import-pages.mjs <extract.json> [output folder]");
   process.exit(1);
 }
-const OUT_DIR = path.resolve("src/data/pages");
+const OUT_DIR = path.resolve(process.argv[3] || "src/data/pages");
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const SITE = "https://threesinha.lk";
@@ -78,7 +79,8 @@ function toDecls(n, s, tag, ps, attrs, empty) {
   } else if (INLINE.test(disp) || stretchedAbs || gridItem) {
     // width comes from content / offsets / grid columns
   } else if (s.__w == null || Math.abs(s.__w - 100) <= 0.5 || (maxPx && Math.abs(s.__wpx - maxPx) < 1)) {
-    if (shrinks || abs) d.width = "100%";
+    // form controls don't stretch on their own, even as blocks
+    if (shrinks || abs || /^(input|select|textarea|button)$/.test(tag)) d.width = "100%";
   } else {
     d.width = `${s.__w}%`;
   }
