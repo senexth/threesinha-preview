@@ -10,7 +10,7 @@ import tailwindcss from "@tailwindcss/vite";
  *  GET  /__proxy?u=<url>  -> fetches a threesinha.lk page server-side (so the browser sees it as same-origin)
  *  GET  /__receive        -> page that loads scripts/extract-browser.js; run window.__run(urls) there
  *  POST /__save-extract   -> writes the extracted data to scripts/products-extract.json
- *  POST /__fetch-media    -> downloads the listed images into public/uploads/
+ *  POST /__fetch-media    -> downloads the listed files into public/uploads/ (or public/online-visualizer/)
  * It is never part of the production build.
  */
 function extractReceiver() {
@@ -59,16 +59,22 @@ function extractReceiver() {
         let body = "";
         req.on("data", (c) => (body += c));
         req.on("end", async () => {
-          const urls = body.split("\n").map((u) => u.trim()).filter((u) => u.startsWith("https://threesinha.lk/wp-content/uploads/"));
+          // wp-content/uploads -> public/uploads, online-visualizer -> public/online-visualizer
+          const ROOTS = [
+            ["/wp-content/uploads/", "public/uploads"],
+            ["/online-visualizer/", "public/online-visualizer"],
+          ];
+          const urls = body.split("\n").map((u) => u.trim()).filter((u) => ROOTS.some(([p]) => u.startsWith("https://threesinha.lk" + p)));
           const failed = [];
           let saved = 0, skipped = 0;
           const queue = [...urls];
           const worker = async () => {
             while (queue.length) {
               const u = queue.shift();
-              const rel = decodeURIComponent(new URL(u).pathname.replace("/wp-content/uploads/", ""));
-              const file = path.resolve("public/uploads", rel);
-              if (!file.startsWith(path.resolve("public/uploads"))) { failed.push(u + " (bad path)"); continue; }
+              const pathname = decodeURIComponent(new URL(u).pathname);
+              const [prefix, dir] = ROOTS.find(([p]) => pathname.startsWith(p));
+              const file = path.resolve(dir, pathname.slice(prefix.length));
+              if (!file.startsWith(path.resolve(dir))) { failed.push(u + " (bad path)"); continue; }
               if (fs.existsSync(file)) { skipped++; continue; }
               try {
                 const r = await fetch(u, { headers: { "user-agent": "Mozilla/5.0" } });
@@ -112,6 +118,9 @@ export default defineConfig({
   // old WordPress addresses that moved
   redirects: {
     "/blog": "/blogs/",
+    "/products/aluminium-fabrications-and-sensor-doors": "/products/tempered-glass-and-shower-cubicles/",
+    // WordPress author page: the same posts are listed on Events
+    "/author/admin": "/events/",
   },
   vite: {
     plugins: [tailwindcss(), extractReceiver()],

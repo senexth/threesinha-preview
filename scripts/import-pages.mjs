@@ -78,6 +78,8 @@ function toDecls(n, s, tag, ps, attrs, empty) {
     d.width = `${s.__wpx}px`;
   } else if (INLINE.test(disp) || stretchedAbs || gridItem) {
     // width comes from content / offsets / grid columns
+  } else if (s.__w != null && s.__wpx === 0) {
+    // measured 0 wide (e.g. an image that hadn't loaded yet): let the content decide
   } else if (s.__w == null || Math.abs(s.__w - 100) <= 0.5 || (maxPx && Math.abs(s.__wpx - maxPx) < 1)) {
     // form controls don't stretch on their own, even as blocks
     if (shrinks || abs || /^(input|select|textarea|button)$/.test(tag)) d.width = "100%";
@@ -202,7 +204,7 @@ function convertHtml(html, styles) {
       return `<${tag}${attrs} class="n${n}"`;
     })
     // images come from our own copy of wp-content/uploads
-    .replace(/https?:\/\/threesinha\.lk\/wp-content\/uploads\//g, "/uploads/")
+    .replace(/(?:https?:\/\/threesinha\.lk)?\/wp-content\/uploads\//g, "/uploads/")
     // internal page links become relative
     .replace(/href="https:\/\/threesinha\.lk(\/(?!wp-content)[^"]*)"/g, 'href="$1"')
     .replace(/<!--[\s\S]*?-->/g, "");
@@ -218,7 +220,7 @@ for (const p of pages) {
   }
   const urlPath = new URL(p.url).pathname.replace(/^\/|\/$/g, "");
   const { html, tags, parents, info } = convertHtml(p.html, p.styles);
-  const css = buildCss(p.styles, tags, parents, info).replace(/https?:\/\/threesinha\.lk\/wp-content\/uploads\//g, "/uploads/");
+  const css = buildCss(p.styles, tags, parents, info).replace(/(?:https?:\/\/threesinha\.lk)?\/wp-content\/uploads\//g, "/uploads/");
   const file = path.join(OUT_DIR, urlPath.replace(/\//g, "__") + ".json");
   fs.writeFileSync(
     file,

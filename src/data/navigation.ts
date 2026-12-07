@@ -242,7 +242,7 @@ export const mainNav: NavItem[] = [
           },
           {
             "label": "Brochures",
-            "href": "/brochure"
+            "href": "/brochure/"
           },
           {
             "label": "Roller Door Colors",

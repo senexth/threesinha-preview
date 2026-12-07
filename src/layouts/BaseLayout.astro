@@ -35,7 +35,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(image, Astro.site).href} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/uploads/2020/02/cropped-three-sinha-logo-6-32x32.png" sizes="32x32" />
+    <link rel="icon" href="/uploads/2020/02/cropped-three-sinha-logo-6-192x192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/uploads/2020/02/cropped-three-sinha-logo-6-180x180.png" />
     <slot name="head" />
   </head>
   <body>

@@ -1,0 +1,19 @@
+{
+  "files": {
+    "main.css": "/online-visualizer/static/css/main.83f843e3.chunk.css",
+    "main.js": "/online-visualizer/static/js/main.b843ac40.chunk.js",
+    "runtime-main.js": "/online-visualizer/static/js/runtime-main.8a0a69f5.js",
+    "static/js/2.fc99a549.chunk.js": "/online-visualizer/static/js/2.fc99a549.chunk.js",
+    "index.html": "/online-visualizer/index.html",
+    "precache-manifest.c56726b067859d9e2a73f822f978549b.js": "/online-visualizer/precache-manifest.c56726b067859d9e2a73f822f978549b.js",
+    "service-worker.js": "/online-visualizer/service-worker.js",
+    "static/js/2.fc99a549.chunk.js.LICENSE.txt": "/online-visualizer/static/js/2.fc99a549.chunk.js.LICENSE.txt",
+    "static/media/threesinha.png": "/online-visualizer/static/media/threesinha.46fb741b.png"
+  },
+  "entrypoints": [
+    "static/js/runtime-main.8a0a69f5.js",
+    "static/js/2.fc99a549.chunk.js",
+    "static/css/main.83f843e3.chunk.css",
+    "static/js/main.b843ac40.chunk.js"
+  ]
+}
