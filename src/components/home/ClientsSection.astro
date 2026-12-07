@@ -15,16 +15,26 @@ const loop = [...clientStrips, ...clientStrips];
       A FEW OF OUR TRUSTED <b class="font-black">CLIENTS</b>
     </h2>
 
-    <div class="clients mt-5 overflow-hidden py-[10px]" data-clients>
-      <div class="clients-track flex">
-        {
-          loop.map((c, i) => (
-            <div class="client-slide flex shrink-0 justify-center" aria-hidden={i >= clientStrips.length ? "true" : undefined}>
-              <img src={c.src} alt={c.alt} width="91" height="300" loading="lazy" class="block h-[300px] w-[91px]" />
-            </div>
-          ))
-        }
+    <div class="relative mt-5" data-clients>
+      <div class="clients overflow-hidden py-[10px]">
+        <div class="clients-track flex">
+          {
+            loop.map((c, i) => (
+              <div class="client-slide flex shrink-0 justify-center" aria-hidden={i >= clientStrips.length ? "true" : undefined}>
+                <img src={c.src} alt={c.alt} width="91" height="300" loading="lazy" class="block h-[300px] w-[91px]" />
+              </div>
+            ))
+          }
+        </div>
       </div>
+
+      <!-- Same light grey arrows as the live carousel -->
+      <button type="button" class="clients-arrow left-[10px]" data-clients-prev aria-label="Previous client">
+        <svg viewBox="0 0 25 25" width="25" height="25" aria-hidden="true"><path d="M16 3 6.5 12.5 16 22" /></svg>
+      </button>
+      <button type="button" class="clients-arrow right-[10px]" data-clients-next aria-label="Next client">
+        <svg viewBox="0 0 25 25" width="25" height="25" aria-hidden="true"><path d="M9 3l9.5 9.5L9 22" /></svg>
+      </button>
     </div>
   </div>
 </section>
@@ -52,6 +62,22 @@ const loop = [...clientStrips, ...clientStrips];
   .client-slide {
     width: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
   }
+  .clients-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: flex;
+    width: 25px;
+    height: 25px;
+    margin-top: -12.5px;
+    color: rgba(237, 237, 237, 0.9);
+    cursor: pointer;
+  }
+  .clients-arrow path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+  }
 </style>
 
 <script>
@@ -59,17 +85,30 @@ const loop = [...clientStrips, ...clientStrips];
     const track = root.querySelector<HTMLElement>(".clients-track")!;
     const slides = [...track.children] as HTMLElement[];
     const realCount = slides.length / 2;
+    // same timing as the live Swiper carousel: 1s pause, then a 0.5s slide
+    const DELAY = 1000;
+    const SPEED = 500;
     let index = 0;
 
     const step = () => {
-      const slide = slides[0];
       const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      return slide.getBoundingClientRect().width + gap;
+      return slides[0].getBoundingClientRect().width + gap;
     };
 
     const move = (animate = true) => {
       track.style.transition = animate ? "" : "none";
       track.style.transform = `translateX(${-index * step()}px)`;
+    };
+
+    const go = (delta: number) => {
+      // loop: jump (without animating) to the matching copy before moving back past the start
+      if (delta < 0 && index === 0) {
+        index = realCount;
+        move(false);
+        void track.offsetWidth;
+      }
+      index += delta;
+      move();
     };
 
     track.addEventListener("transitionend", () => {
@@ -79,19 +118,19 @@ const loop = [...clientStrips, ...clientStrips];
       }
     });
 
-    let timer = window.setInterval(() => {
-      index += 1;
-      move();
-    }, 3000);
+    let timer = 0;
+    const start = () => {
+      window.clearInterval(timer);
+      timer = window.setInterval(() => go(1), DELAY + SPEED);
+    };
+    start();
 
     // pause while hovering, like Swiper's pauseOnHover
     root.addEventListener("mouseenter", () => window.clearInterval(timer));
-    root.addEventListener("mouseleave", () => {
-      timer = window.setInterval(() => {
-        index += 1;
-        move();
-      }, 3000);
-    });
+    root.addEventListener("mouseleave", start);
+
+    root.querySelector("[data-clients-prev]")?.addEventListener("click", () => go(-1));
+    root.querySelector("[data-clients-next]")?.addEventListener("click", () => go(1));
     window.addEventListener("resize", () => move(false));
   });
 </script>

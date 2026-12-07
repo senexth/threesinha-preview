@@ -1,0 +1,37 @@
+---
+/**
+ * "Page not found": same design as the old WordPress 404 page
+ * (src/data/templates/404.json). The search box uses Google site search,
+ * like the search box in the header.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LegacyFonts from "../components/ui/LegacyFonts.astro";
+import page from "../data/templates/404.json";
+
+const html = page.html
+  .replace('action="https://threesinha.lk/"', 'action="https://www.google.com/search"')
+  .replace('name="s"', 'name="q"')
+  .replace("</form>", '<input type="hidden" name="as_sitesearch" value="threesinha.lk"></form>');
+const css = page.css.replace(/"Open Sans"/g, '"ip-open-sans"').replace(/Montserrat/g, "ip-montserrat");
+---
+
+<BaseLayout title="Page not found - Three Sinha">
+  <Fragment slot="head">
+    <LegacyFonts />
+    <style set:html={css} is:inline></style>
+  </Fragment>
+  <div class="ip" set:html={html} />
+</BaseLayout>
+
+<style is:global>
+  .ip {
+    display: flow-root;
+  }
+  .ip .screen-reader-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+</style>

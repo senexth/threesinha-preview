@@ -18,3 +18,5 @@ scripts/jobs-extract.json
 scripts/posts-extract.json
 scripts/pages2-extract.json
 scripts/pages3-extract.json
+scripts/notfound-extract.json
+scripts/pages4-extract.json

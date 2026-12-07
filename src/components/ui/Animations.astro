@@ -1,0 +1,229 @@
+---
+/**
+ * The old site's moving parts, for any element with these markers:
+ *
+ *   data-anim="zoomIn"          scroll-in animation (Elementor "Entrance Animation"),
+ *                               optional data-anim-delay (ms) and data-anim-speed ("slow" | "fast")
+ *   data-counter="58"           number that counts up when it comes into view,
+ *                               with data-counter-from / -duration (ms) / -delimiter
+ *   data-owl="4,2,1"            simple carousel (items per row on desktop, tablet, mobile)
+ *                               with data-owl-outer / -stage / -item / -prev / -next inside
+ *
+ * The copied pages get these markers from scripts/import-pages.mjs; hand-built
+ * pages can add them directly.
+ */
+---
+
+<script is:inline>
+  // hide the elements that will animate in, but only when JavaScript runs
+  document.documentElement.classList.add("ts-js");
+</script>
+
+<style is:global>
+  html.ts-js [data-anim]:not(.ts-animated) {
+    visibility: hidden;
+  }
+  .ts-animated {
+    animation-duration: 1.25s;
+    animation-fill-mode: both;
+  }
+  .ts-animated[data-anim-speed="slow"] {
+    animation-duration: 2s;
+  }
+  .ts-animated[data-anim-speed="fast"] {
+    animation-duration: 0.75s;
+  }
+  .ts-animated[data-anim="fadeIn"] {
+    animation-name: ts-fadeIn;
+  }
+  .ts-animated[data-anim="fadeInUp"] {
+    animation-name: ts-fadeInUp;
+  }
+  .ts-animated[data-anim="fadeInDown"] {
+    animation-name: ts-fadeInDown;
+  }
+  .ts-animated[data-anim="fadeInLeft"] {
+    animation-name: ts-fadeInLeft;
+  }
+  .ts-animated[data-anim="fadeInRight"] {
+    animation-name: ts-fadeInRight;
+  }
+  .ts-animated[data-anim="zoomIn"] {
+    animation-name: ts-zoomIn;
+  }
+  .ts-animated[data-anim="slideInUp"] {
+    animation-name: ts-slideInUp;
+  }
+
+  /* same keyframes as Elementor's animation library */
+  @keyframes ts-fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes ts-fadeInUp {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 100%, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes ts-fadeInDown {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -100%, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes ts-fadeInLeft {
+    from {
+      opacity: 0;
+      transform: translate3d(-100%, 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes ts-fadeInRight {
+    from {
+      opacity: 0;
+      transform: translate3d(100%, 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes ts-zoomIn {
+    from {
+      opacity: 0;
+      transform: scale3d(0.3, 0.3, 0.3);
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes ts-slideInUp {
+    from {
+      transform: translate3d(0, 100%, 0);
+      visibility: visible;
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ts-animated {
+      animation: none !important;
+    }
+  }
+
+  [data-owl-stage] {
+    transition: transform 0.25s ease;
+  }
+  /* the old carousel arrows: Font Awesome chevrons */
+  [data-owl-prev]::before,
+  [data-owl-next]::before {
+    display: block;
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 16px;
+    color: #000;
+  }
+  [data-owl-prev]::before {
+    content: "\f053";
+  }
+  [data-owl-next]::before {
+    content: "\f054";
+  }
+  [data-owl-prev][aria-disabled="true"],
+  [data-owl-next][aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: default;
+  }
+</style>
+
+<script>
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /** run `fn` once, when the element first comes into view */
+  function onceVisible(elements: Iterable<Element>, fn: (el: HTMLElement) => void) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        io.unobserve(entry.target);
+        fn(entry.target as HTMLElement);
+      }
+    });
+    for (const el of elements) io.observe(el);
+  }
+
+  // ---- scroll-in animations ----
+  onceVisible(document.querySelectorAll("[data-anim]"), (el) => {
+    const delay = Number(el.dataset.animDelay || 0);
+    window.setTimeout(() => el.classList.add("ts-animated"), reduced ? 0 : delay);
+  });
+
+  // ---- number counters ----
+  const counters = document.querySelectorAll<HTMLElement>("[data-counter]");
+  const format = (n: number, delimiter: string) =>
+    delimiter ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, delimiter) : String(n);
+  counters.forEach((el) => (el.textContent = format(Number(el.dataset.counterFrom || 0), el.dataset.counterDelimiter || "")));
+  onceVisible(counters, (el) => {
+    const to = Number(el.dataset.counter);
+    const from = Number(el.dataset.counterFrom || 0);
+    const duration = reduced ? 0 : Number(el.dataset.counterDuration || 2000);
+    const delimiter = el.dataset.counterDelimiter || "";
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = duration ? Math.min(1, (now - start) / duration) : 1;
+      // "swing" easing, like the jQuery counter Elementor uses
+      const eased = 0.5 - Math.cos(t * Math.PI) / 2;
+      el.textContent = format(Math.round(from + (to - from) * eased), delimiter);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+
+  // ---- carousels ----
+  document.querySelectorAll<HTMLElement>("[data-owl]").forEach((root) => {
+    const [desktop, tablet, mobile] = (root.dataset.owl || "4,2,1").split(",").map(Number);
+    const stage = root.querySelector<HTMLElement>("[data-owl-stage]");
+    const items = [...root.querySelectorAll<HTMLElement>("[data-owl-item]")];
+    const prev = root.querySelector<HTMLElement>("[data-owl-prev]");
+    const next = root.querySelector<HTMLElement>("[data-owl-next]");
+    if (!stage || !items.length) return;
+    let index = 0;
+
+    const perRow = () => (window.innerWidth <= 767 ? mobile : window.innerWidth <= 1024 ? tablet : desktop);
+    const render = () => {
+      const last = Math.max(0, items.length - perRow());
+      index = Math.min(Math.max(index, 0), last);
+      const gap = parseFloat(getComputedStyle(items[0]).marginRight) || 0;
+      stage.style.transform = `translate3d(${-index * (items[0].getBoundingClientRect().width + gap)}px, 0, 0)`;
+      prev?.setAttribute("aria-disabled", String(index === 0));
+      next?.setAttribute("aria-disabled", String(index === last));
+    };
+    prev?.addEventListener("click", () => {
+      index--;
+      render();
+    });
+    next?.addEventListener("click", () => {
+      index++;
+      render();
+    });
+    window.addEventListener("resize", render);
+    render();
+  });
+</script>

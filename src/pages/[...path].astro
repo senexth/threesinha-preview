@@ -5,6 +5,8 @@
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "@fortawesome/fontawesome-free/css/all.min.css";
+import "@fontsource/open-sans/500.css";
+import "@fontsource/open-sans/800.css";
 import LegacyFonts from "../components/ui/LegacyFonts.astro";
 
 interface ImportedPage {
@@ -26,8 +28,18 @@ export function getStaticPaths() {
 
 const { page } = Astro.props as { page: ImportedPage };
 
-// The old pages only loaded a few font weights; see LegacyFonts.astro
-const css = page.css.replace(/"Open Sans"/g, '"ip-open-sans"').replace(/Montserrat/g, "ip-montserrat");
+// The old pages only loaded a few font weights; see LegacyFonts.astro.
+// These landing pages did load every Open Sans weight, so they keep the real font.
+const FULL_OPEN_SANS = new Set([
+  "roller-doors",
+  "shower-cubicles",
+  "garage-door",
+  "fire-resistant-doors-shutters",
+  "sliding-gates",
+  "thank-you",
+]);
+let css = page.css.replace(/Montserrat/g, "ip-montserrat");
+if (!FULL_OPEN_SANS.has(page.path)) css = css.replace(/"Open Sans"/g, '"ip-open-sans"');
 ---
 
 <BaseLayout title={page.title} description={page.description || undefined} image={page.ogImage || undefined}>

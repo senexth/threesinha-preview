@@ -119,8 +119,26 @@ export default defineConfig({
   redirects: {
     "/blog": "/blogs/",
     "/products/aluminium-fabrications-and-sensor-doors": "/products/tempered-glass-and-shower-cubicles/",
-    // WordPress author page: the same posts are listed on Events
+    // WordPress post lists (categories, authors, formats): the same posts are listed on Events
     "/author/admin": "/events/",
+    "/author/threesinha": "/events/",
+    "/author/developer_ladderglobal": "/events/",
+    "/category/event": "/events/",
+    "/category/blog": "/events/",
+    "/category/uncategorized": "/events/",
+    "/type/image": "/events/",
+    // old test pages and WordPress template pages
+    "/home2": "/",
+    "/launch": "/",
+    "/test": "/",
+    "/test-widget": "/",
+    "/elementor-5573": "/",
+    "/portfolio": "/",
+    "/elementor-hf/footer": "/",
+    "/elementor-hf/footer-after-sales": "/",
+    "/elementor-hf/8045": "/",
+    "/astra-advanced-hook/header": "/",
+    "/metform-form/roller-doors": "/roller-doors/",
   },
   vite: {
     plugins: [tailwindcss(), extractReceiver()],

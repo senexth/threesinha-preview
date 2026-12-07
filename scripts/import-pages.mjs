@@ -37,7 +37,7 @@ const RESET = {
   "flex-basis": "auto", "row-gap": "normal", "column-gap": "normal", order: "0", position: "static",
   top: "auto", right: "auto", bottom: "auto", left: "auto", "z-index": "auto", overflow: "visible",
   transform: "none", "object-fit": "fill", "vertical-align": "baseline", float: "none", clear: "none",
-  height: "auto", "grid-template-columns": "none", "table-layout": "auto",
+  height: "auto", "grid-template-columns": "none", "table-layout": "auto", "column-count": "auto",
 };
 
 const INLINE = /^inline(?!-block|-flex|-grid)/;
@@ -88,6 +88,8 @@ function toDecls(n, s, tag, ps, attrs, empty) {
   }
   // tables: keep the measured column widths
   if (disp === "table") d["table-layout"] = "fixed";
+  // boxes whose height was fixed by the old site's CSS
+  if (s.__hfix != null && !/^(img|svg|iframe|video)$/.test(tag)) d.height = `${s.__hfix}px`;
   // empty boxes (colour swatches, spacers) keep their height
   if (!/^(img|svg|iframe|video)$/.test(tag) && empty && s.__h != null && !INLINE.test(disp)) d.height = `${s.__h}px`;
   // centred boxes: equal px margins on both sides -> auto
@@ -212,6 +214,43 @@ function convertHtml(html, styles) {
 }
 
 const pages = JSON.parse(fs.readFileSync(input, "utf8"));
+
+// Scroll animations, number counters and carousels found on the old pages
+// (scripts/animations.json, keyed by page path). Each entry points at an element
+// number; the element gets data-* markers that src/components/ui/Animations.astro uses.
+const ANIM_FILE = path.resolve("scripts/animations.json");
+const animations = fs.existsSync(ANIM_FILE) ? JSON.parse(fs.readFileSync(ANIM_FILE, "utf8")) : {};
+
+function addMarkers(html, info, pagePath) {
+  if (!info) return html;
+  let skipped = 0;
+  const mark = (n, tag, attrs) => {
+    if (n == null) return;
+    const re = new RegExp(`<([a-zA-Z0-9]+)([^>]*?)\\sdata-n="${n}"`);
+    const m = html.match(re);
+    if (!m || (tag && m[1].toLowerCase() !== tag)) {
+      skipped++;
+      return;
+    }
+    html = html.replace(re, `<${m[1]}${m[2]} ${attrs} data-n="${n}"`);
+  };
+  for (const [n, tag, name, delay, speed] of info.anim || []) {
+    mark(n, tag, `data-anim="${name}"${delay ? ` data-anim-delay="${delay}"` : ""}${speed ? ` data-anim-speed="${speed}"` : ""}`);
+  }
+  for (const [n, tag, to, from, duration, delimiter] of info.counter || []) {
+    mark(n, tag, `data-counter="${to}" data-counter-from="${from}" data-counter-duration="${duration}" data-counter-delimiter="${delimiter}"`);
+  }
+  for (const o of info.owl || []) {
+    mark(o.root, null, `data-owl="${o.perRow.join(",")}"`);
+    mark(o.outer, null, "data-owl-outer");
+    mark(o.stage, null, "data-owl-stage");
+    for (const i of o.items) mark(i, null, "data-owl-item");
+    mark(o.prev, null, "data-owl-prev");
+    mark(o.next, null, "data-owl-next");
+  }
+  if (skipped) console.warn(`${pagePath}: ${skipped} animation markers did not match and were skipped`);
+  return html;
+}
 let ok = 0;
 for (const p of pages) {
   if (p.error) {
@@ -219,7 +258,7 @@ for (const p of pages) {
     continue;
   }
   const urlPath = new URL(p.url).pathname.replace(/^\/|\/$/g, "");
-  const { html, tags, parents, info } = convertHtml(p.html, p.styles);
+  const { html, tags, parents, info } = convertHtml(addMarkers(p.html, animations[urlPath], urlPath), p.styles);
   const css = buildCss(p.styles, tags, parents, info).replace(/(?:https?:\/\/threesinha\.lk)?\/wp-content\/uploads\//g, "/uploads/");
   const file = path.join(OUT_DIR, urlPath.replace(/\//g, "__") + ".json");
   fs.writeFileSync(

@@ -24,7 +24,9 @@ import { aboutAwardGroups } from "../data/awards";
           <div class="prose-wp flow-root max-md:mt-[50px] max-md:pb-10 max-md:[&_p]:mb-0" set:html={aboutIntro.left[1]} />
         </div>
         <div class="w-full p-5 md:w-1/2 md:pt-0 md:pr-0 md:pb-[30px] md:pl-[37px]">
+          <!-- zooms in when scrolled into view, like the live site -->
           <img
+            data-anim="zoomIn"
             src={aboutIntro.image}
             alt="Three Sinha Managing Director"
             width="1920"
