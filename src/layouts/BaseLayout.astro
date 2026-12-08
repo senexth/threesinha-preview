@@ -4,6 +4,17 @@ import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
 import WhatsAppButton from "../components/layout/WhatsAppButton.astro";
 import Animations from "../components/ui/Animations.astro";
+import seoJson from "../data/seo.json";
+
+/** SEO tags copied from the live site, per page (see scripts/seo-import.mjs) */
+interface PageSeo {
+  title?: string;
+  robots?: string;
+  /** [attribute, key, content], e.g. ["property", "og:image", "https://..."] */
+  meta: [string, string, string][];
+  /** JSON-LD structured data for Google */
+  schema: string[];
+}
 
 interface Props {
   title: string;
@@ -18,6 +29,7 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const seo = (seoJson as Record<string, PageSeo>)[Astro.url.pathname];
 ---
 
 <!doctype html>
@@ -25,17 +37,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{seo?.title || title}</title>
+    {
+      seo ? (
+        <>
+          {seo.robots && <meta name="robots" content={seo.robots} />}
+          {seo.meta.map(([attr, key, content]) => (attr === "property" ? <meta property={key} content={content} /> : <meta name={key} content={content} />))}
+        </>
+      ) : (
+        <>
+          <meta name="description" content={description} />
+          <meta property="og:type" content="website" />
+          <meta property="og:locale" content="en_US" />
+          <meta property="og:site_name" content="Three Sinha" />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:image" content={new URL(image, Astro.site).href} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
     <link rel="canonical" href={canonical} />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="Three Sinha" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(image, Astro.site).href} />
-    <meta name="twitter:card" content="summary_large_image" />
+    {seo?.schema.map((json) => <script is:inline type="application/ld+json" set:html={json} />)}
     <link rel="icon" href="/uploads/2020/02/cropped-three-sinha-logo-6-32x32.png" sizes="32x32" />
     <link rel="icon" href="/uploads/2020/02/cropped-three-sinha-logo-6-192x192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/uploads/2020/02/cropped-three-sinha-logo-6-180x180.png" />

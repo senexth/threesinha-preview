@@ -109,12 +109,19 @@ function extractReceiver() {
   };
 }
 
+/** Pages that should not be in the sitemap: redirects, and pages marked noindex in src/data/seo.json */
+const seo = JSON.parse(fs.readFileSync("src/data/seo.json", "utf8"));
+const NOT_IN_SITEMAP = new Set([
+  "/promotions/",
+  ...Object.keys(seo).filter((p) => /noindex/.test(seo[p].robots || "")),
+]);
+
 export default defineConfig({
   site: "https://threesinha.lk",
   output: "static",
   // WordPress URLs end with a slash (/about/), keep them identical for SEO
   trailingSlash: "always",
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !NOT_IN_SITEMAP.has(new URL(page).pathname) })],
   // old WordPress addresses that moved
   redirects: {
     "/blog": "/blogs/",
