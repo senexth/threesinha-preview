@@ -1,1 +1,184 @@
-[]
+[
+  {
+    "title": "Service Agreement Promotion",
+    "slug": "service-agreement-promotion",
+    "order": 1,
+    "image": {
+      "url": "/uploads/2026/12/1-scaled.avif",
+      "alternativeText": "Three Sinha Service Agreement Promotion"
+    },
+    "link": null,
+    "description": null,
+    "validUntil": null,
+    "content": null
+  },
+  {
+    "title": "Roller Door Service Promotion",
+    "slug": "roller-door-service-promotion",
+    "order": 2,
+    "image": {
+      "url": "/uploads/2026/12/2-scaled.avif",
+      "alternativeText": "Three Sinha Roller Door Service Promotion"
+    },
+    "link": null,
+    "description": null,
+    "validUntil": null,
+    "content": null
+  },
+  {
+    "title": "Roller Door Special Service Offer",
+    "slug": "roller-door-special-service-offer",
+    "order": 3,
+    "image": {
+      "url": "/uploads/2026/12/3-scaled.avif",
+      "alternativeText": "Three Sinha Roller Door Special Service Offer"
+    },
+    "link": null,
+    "description": null,
+    "validUntil": null,
+    "content": null
+  },
+  {
+    "title": "UPS Battery System Promotion",
+    "slug": "ups-battery-system-promotion",
+    "order": 4,
+    "image": {
+      "url": "/uploads/2026/12/4-scaled.avif",
+      "alternativeText": "Three Sinha UPS Battery System Promotion"
+    },
+    "link": null,
+    "description": null,
+    "validUntil": null,
+    "content": null
+  },
+  {
+    "title": "Video Door Phone Promotion",
+    "slug": "video-door-phone-promotion",
+    "order": 5,
+    "image": {
+      "url": "/uploads/2026/12/5-scaled.avif",
+      "alternativeText": "Three Sinha Video Door Phone Promotion"
+    },
+    "link": null,
+    "description": null,
+    "validUntil": null,
+    "content": null
+  },
+  {
+    "title": "Smart Door Solution Promotion",
+    "slug": "smart-door-solution-promotion",
+    "order": 6,
+    "image": {
+      "url": "/uploads/2026/12/6-scaled.avif",
+      "alternativeText": "Three Sinha Smart Door Solution Promotion"
+    },
+    "link": null,
+    "description": null,
+    "validUntil": null,
+    "content": null
+  },
+  {
+    "title": "Remote Control and Remote Key Promotion",
+    "slug": "remote-control-and-remote-key-promotion",
+    "order": 7,
+    "image": {
+      "url": "/uploads/2026/12/7-scaled.avif",
+      "alternativeText": "Three Sinha Remote Control and Remote Key Promotion"
+    },
+    "link": null,
+    "description": null,
+    "validUntil": null,
+    "content": null
+  },
+  {
+    "title": "Tempered Glass Promotion",
+    "slug": "tempered-glass-promotion",
+    "order": 8,
+    "image": {
+      "url": "/uploads/2026/12/8-scaled.avif",
+      "alternativeText": "Three Sinha Tempered Glass Promotion"
+    },
+    "link": null,
+    "description": null,
+    "validUntil": null,
+    "content": null
+  },
+  {
+    "title": "Aluminium Doors and Windows Promotion",
+    "slug": "aluminium-doors-and-windows-promotion",
+    "order": 9,
+    "image": {
+      "url": "/uploads/2026/12/9-scaled.avif",
+      "alternativeText": "Three Sinha Aluminium Doors and Windows Promotion"
+    },
+    "link": null,
+    "description": null,
+    "validUntil": null,
+    "content": null
+  },
+  {
+    "title": "Tempered Glass Door Promotion",
+    "slug": "tempered-glass-door-promotion",
+    "order": 10,
+    "image": {
+      "url": "/uploads/2026/12/10-scaled.avif",
+      "alternativeText": "Three Sinha Tempered Glass Door Promotion"
+    },
+    "link": null,
+    "description": null,
+    "validUntil": null,
+    "content": null
+  },
+  {
+    "title": "Roller Door Special Offer",
+    "slug": "roller-door-special-offer",
+    "order": 11,
+    "image": {
+      "url": "/uploads/2026/12/11-scaled.avif",
+      "alternativeText": "Three Sinha Roller Door Special Offer"
+    },
+    "link": null,
+    "description": null,
+    "validUntil": null,
+    "content": null
+  },
+  {
+    "title": "Roller Door Promotion",
+    "slug": "roller-door-promotion",
+    "order": 12,
+    "image": {
+      "url": "/uploads/2026/12/12-scaled.avif",
+      "alternativeText": "Three Sinha Roller Door Promotion"
+    },
+    "link": null,
+    "description": null,
+    "validUntil": null,
+    "content": null
+  },
+  {
+    "title": "Automatic Sensor Door Promotion",
+    "slug": "automatic-sensor-door-promotion",
+    "order": 13,
+    "image": {
+      "url": "/uploads/2026/12/13-scaled.avif",
+      "alternativeText": "Three Sinha Automatic Sensor Door Promotion"
+    },
+    "link": null,
+    "description": null,
+    "validUntil": null,
+    "content": null
+  },
+  {
+    "title": "Premium Product Promotion",
+    "slug": "premium-product-promotion",
+    "order": 14,
+    "image": {
+      "url": "/uploads/2026/12/14-scaled.avif",
+      "alternativeText": "Three Sinha Premium Product Promotion"
+    },
+    "link": null,
+    "description": null,
+    "validUntil": null,
+    "content": null
+  }
+]

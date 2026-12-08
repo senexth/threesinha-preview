@@ -1,0 +1,340 @@
+{
+  "branchRows": [
+    {
+      "name": "Concept Center - Colombo",
+      "mapQuery": "Three Sinha Industries, Sri Jayawardenepura Kotte",
+      "lines": [
+        {
+          "icon": "marker",
+          "html": "448, Nawala Road, <br/> Koswatta , <br/> Rajagiriya,"
+        },
+        {
+          "icon": "phone",
+          "html": "+94  11 7 65 65 65"
+        },
+        {
+          "icon": "fax",
+          "html": "+94 11 2 07 80 58"
+        },
+        {
+          "icon": "email",
+          "html": "marketing@threesinha.lk"
+        }
+      ]
+    },
+    {
+      "name": "Three Sinha - Kottawa",
+      "mapQuery": "Three Sinha Industries - Kottawa Branch",
+      "lines": [
+        {
+          "icon": "marker",
+          "html": "318/A, Highlevel Road,<br>Mahalwarawa, Pannipitiya"
+        },
+        {
+          "icon": "phone",
+          "html": "+94 76 0 65 65 65"
+        },
+        {
+          "icon": "phone",
+          "html": "+94 76 8 76 85 05"
+        },
+        {
+          "icon": "fax",
+          "html": "+94 11 2 86 36 08"
+        },
+        {
+          "icon": "email",
+          "html": "kottawa@threesinha.lk"
+        }
+      ]
+    },
+    {
+      "name": "Factory & After Sales Department",
+      "mapQuery": "Three Sinha Factory and After Sales",
+      "lines": [
+        {
+          "icon": "marker",
+          "html": "M.D.H.Jayawardana Mawatha, <br>Madinnagoda, <br/> Rajagiriya."
+        },
+        {
+          "icon": "phone",
+          "html": "+94 11 7 70 87 08"
+        },
+        {
+          "icon": "fax",
+          "html": "+94 11 2 79 50 08"
+        },
+        {
+          "icon": "email",
+          "html": "service@threesinha.lk"
+        }
+      ]
+    },
+    {
+      "name": "Three Sinha - Kandy",
+      "mapQuery": "Three Sinha Industries - Kandy Branch",
+      "lines": [
+        {
+          "icon": "marker",
+          "html": "506 Wathuwala, Katugastota"
+        },
+        {
+          "icon": "phone",
+          "html": "+94 81 7 65 65 65"
+        },
+        {
+          "icon": "fax",
+          "html": "+94 81 4 54 52 40"
+        },
+        {
+          "icon": "email",
+          "html": "kandy@threesinha.lk"
+        }
+      ]
+    },
+    {
+      "name": "Three Sinha - Negombo",
+      "mapQuery": "Three Sinha Industries Negombo 32, Katunayake",
+      "lines": [
+        {
+          "icon": "marker",
+          "html": "504/1,  Colombo Road Kurana, <br/> Katunayake."
+        },
+        {
+          "icon": "phone",
+          "html": "+94 31 7 65 65 65"
+        },
+        {
+          "icon": "fax",
+          "html": "+94 31 7 63 40 00"
+        },
+        {
+          "icon": "email",
+          "html": "negambo@threesinha.lk"
+        }
+      ]
+    },
+    {
+      "name": "Three Sinha - Matara",
+      "mapQuery": "Three Sinha Industries - Matara Branch, Matara",
+      "lines": [
+        {
+          "icon": "marker",
+          "html": "769, Galle Road, Madiha, Walgama, Matara."
+        },
+        {
+          "icon": "phone",
+          "html": "+94 81 7 65 65 65"
+        },
+        {
+          "icon": "fax",
+          "html": "+94 41 2 23 80 06"
+        },
+        {
+          "icon": "email",
+          "html": "matara@threesinha.lk"
+        }
+      ]
+    }
+  ],
+  "branchCardsRight": [
+    {
+      "name": "Concept Center - Colombo",
+      "image": "/uploads/2021/10/Three-Sinha-Colombo.png",
+      "iconColor": "#f80000",
+      "lines": [
+        {
+          "icon": "marker",
+          "html": "448, Nawala Road, <br/> Koswatta , <br/> Rajagiriya,"
+        },
+        {
+          "icon": "phone",
+          "html": "+94  11 7 65 65 65"
+        },
+        {
+          "icon": "fax",
+          "html": "+94 11 2 07 80 58"
+        },
+        {
+          "icon": "email",
+          "html": "marketing@threesinha.lk"
+        }
+      ]
+    },
+    {
+      "name": "Three Sinha - Kandy",
+      "image": "/uploads/2021/10/Three-Sinha-Kandy.png",
+      "fontSize": "12px",
+      "iconColor": "#ea0808",
+      "lines": [
+        {
+          "icon": "marker",
+          "html": "506, Wathuwala, Katugastota"
+        },
+        {
+          "icon": "phone",
+          "html": "+94 81 7 65 65 65"
+        },
+        {
+          "icon": "fax",
+          "html": "+94 81 4 54 52 40"
+        },
+        {
+          "icon": "email",
+          "html": "kandy@threesinha.lk"
+        }
+      ]
+    },
+    {
+      "name": "Three Sinha - Negombo",
+      "image": "/uploads/2021/10/Three-Sinha-Negombo.png",
+      "iconColor": "#ff0000",
+      "lines": [
+        {
+          "icon": "marker",
+          "html": "504/1,  Colombo Road Kurana, <br/> Katunayake."
+        },
+        {
+          "icon": "phone",
+          "html": "+94 31 7 65 65 65"
+        },
+        {
+          "icon": "fax",
+          "html": "+94 31 7 63 40 00"
+        },
+        {
+          "icon": "email",
+          "html": "negambo@threesinha.lk"
+        }
+      ]
+    },
+    {
+      "name": "Three Sinha - Kottawa",
+      "image": "/uploads/2021/10/Three-Sinha-Kottawa.png",
+      "lines": [
+        {
+          "icon": "marker",
+          "html": "318/A, Highlevel Road,Mahalwarawa, Pannipitiya"
+        },
+        {
+          "icon": "phone",
+          "html": "+94 76 0 65 65 65"
+        },
+        {
+          "icon": "phone",
+          "html": "+94 76 8 76 85 05"
+        },
+        {
+          "icon": "fax",
+          "html": "+94 11 2 86 36 08"
+        },
+        {
+          "icon": "email",
+          "html": "kottawa@threesinha.lk"
+        }
+      ]
+    }
+  ],
+  "branchCardsBottom": [
+    {
+      "name": "Three Sinha - Welimada",
+      "image": "/uploads/2024/06/welimada.jpeg",
+      "extraSpace": 26,
+      "lines": [
+        {
+          "icon": "marker",
+          "html": "No.63,AMP Building, Nuwara-Eliya Road, Welimada."
+        },
+        {
+          "icon": "fax",
+          "html": "0577 65 65 65"
+        },
+        {
+          "icon": "email",
+          "html": "welimada@threesinha.lk"
+        }
+      ]
+    },
+    {
+      "name": "Three Sinha - Matara",
+      "image": "/uploads/2021/10/Three-Sinha-Matara.png",
+      "lines": [
+        {
+          "icon": "marker",
+          "html": "769, Galle Road, Madiha, Walgama, Matara."
+        },
+        {
+          "icon": "phone",
+          "html": "+94 41 7 65 65 65"
+        },
+        {
+          "icon": "fax",
+          "html": "+94 41 2 23 80 06"
+        },
+        {
+          "icon": "email",
+          "html": "matara@threesinha.lk"
+        }
+      ]
+    },
+    {
+      "name": "After Sales Service",
+      "image": "/uploads/2021/10/After-Sales-Service.png",
+      "lines": [
+        {
+          "icon": "marker",
+          "html": "M.D.H Jayawardana Mawatha, Madinnagoda, Rajagiriya"
+        },
+        {
+          "icon": "phone",
+          "html": "+94 (11) 7 708 708"
+        },
+        {
+          "icon": "fax",
+          "html": "+94 (11) 2 795 008"
+        },
+        {
+          "icon": "email",
+          "html": "service@threesinha.lk"
+        }
+      ]
+    }
+  ],
+  "branchMap": {
+    "center": [
+      6.1202461,
+      80.1137343
+    ],
+    "zoom": 10,
+    "markers": [
+      [
+        6.9208511,
+        79.9240138
+      ],
+      [
+        6.8988565,
+        79.8913191
+      ],
+      [
+        7.2832068,
+        80.6228777
+      ],
+      [
+        7.1915425,
+        79.8560158
+      ],
+      [
+        6.1202461,
+        80.1137343
+      ],
+      [
+        6.8416404,
+        79.9625723
+      ],
+      [
+        6.9228436,
+        80.8280138
+      ]
+    ]
+  }
+}

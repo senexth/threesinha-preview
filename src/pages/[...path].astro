@@ -8,6 +8,7 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 import "@fontsource/open-sans/500.css";
 import "@fontsource/open-sans/800.css";
 import LegacyFonts from "../components/ui/LegacyFonts.astro";
+import { promotionsHtml, PROMOTIONS_CSS } from "../lib/promotions";
 
 interface ImportedPage {
   path: string;
@@ -40,6 +41,13 @@ const FULL_OPEN_SANS = new Set([
 ]);
 let css = page.css.replace(/Montserrat/g, "ip-montserrat");
 if (!FULL_OPEN_SANS.has(page.path)) css = css.replace(/"Open Sans"/g, '"ip-open-sans"');
+
+// Pages whose list comes from src/data/content/*.json (the rest of the page is the captured design)
+let html = page.html;
+if (page.path === "promotions-2") {
+  html = await promotionsHtml(html);
+  css += PROMOTIONS_CSS;
+}
 ---
 
 <BaseLayout title={page.title} description={page.description || undefined} image={page.ogImage || undefined}>
@@ -47,7 +55,7 @@ if (!FULL_OPEN_SANS.has(page.path)) css = css.replace(/"Open Sans"/g, '"ip-open-
     <LegacyFonts />
     <style set:html={css} is:inline></style>
   </Fragment>
-  <div class="ip" set:html={page.html} />
+  <div class="ip" set:html={html} />
   <div class="ip-lightbox" data-ip-lightbox hidden>
     <button type="button" class="ip-lightbox-close" aria-label="Close">×</button>
     <img alt="" />

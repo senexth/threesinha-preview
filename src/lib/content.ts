@@ -52,6 +52,10 @@ export interface Event {
 export interface Promotion {
   title: string;
   slug: string;
+  /** position on the Promotions page (1 = first) */
+  order?: number | null;
+  /** optional page the promotion image links to */
+  link?: string | null;
   description?: string | null;
   image?: StrapiImage | null;
   validUntil?: string | null;

@@ -1,19 +1,37 @@
 ---
 /**
  * Home page announcement popup (was Popup Maker, popup #6883).
- * Opens 0.5s after load; once closed it stays hidden for 1 month (same as the WordPress cookie).
+ * Image, link, delay and how long it stays closed: "popup" in src/data/content/home.json.
+ * Set "enabled": false there to turn it off.
  */
-import { media } from "../../data/site";
+import { popup } from "../../data/home";
 ---
 
-<div class="popup" data-popup hidden role="dialog" aria-modal="true" aria-label="Announcement">
-  <div class="popup-box">
-    <button type="button" class="popup-close" data-popup-close aria-label="Close">X</button>
-    <a href="/products/aluminium-fabrications-and-sensor-doors/">
-      <img src={media("2024/06/IMG-20240614-WA0031.webp")} alt="popup" width="538" height="761" />
-    </a>
-  </div>
-</div>
+{
+  popup.enabled && (
+    <div
+      class="popup"
+      data-popup
+      data-delay={popup.openDelayMs}
+      data-days={popup.hideForDays}
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="Announcement"
+    >
+      <div class="popup-box">
+        <button type="button" class="popup-close" data-popup-close aria-label="Close">X</button>
+        {popup.link ? (
+          <a href={popup.link}>
+            <img src={popup.image} alt={popup.alt} width={popup.width} height={popup.height} />
+          </a>
+        ) : (
+          <img src={popup.image} alt={popup.alt} width={popup.width} height={popup.height} />
+        )}
+      </div>
+    </div>
+  )
+}
 
 <style>
   .popup {
@@ -82,14 +100,15 @@ import { media } from "../../data/site";
     if (!popup) return;
     popup.hidden = true;
     try {
-      localStorage.setItem(KEY, String(Date.now() + 30 * 24 * 60 * 60 * 1000));
+      const days = Number(popup.dataset.days || 30);
+      localStorage.setItem(KEY, String(Date.now() + days * 24 * 60 * 60 * 1000));
     } catch {
       /* storage blocked: popup will show again next visit */
     }
   };
 
   if (popup && !closedRecently()) {
-    window.setTimeout(() => (popup.hidden = false), 500);
+    window.setTimeout(() => (popup.hidden = false), Number(popup.dataset.delay || 500));
     popup.querySelector("[data-popup-close]")?.addEventListener("click", close);
     popup.addEventListener("click", (e) => e.target === popup && close());
     document.addEventListener("keydown", (e) => e.key === "Escape" && close());
