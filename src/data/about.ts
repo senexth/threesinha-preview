@@ -14,4 +14,8 @@ export const visionMission: { title: string; text: string }[] = aboutJson.vision
 /** Three columns, same order as the live page (the first column also holds the heading) */
 export const testimonialColumns: Testimonial[][] = aboutJson.testimonialColumns;
 /** YouTube channel on the About page; fallbackVideos are used if the feed can't be fetched at build time */
-export const youtubeChannel: { id: string; url: string; fallbackVideos: string[] } = aboutJson.youtubeChannel;
+export interface Video {
+  id: string;
+  title: string;
+}
+export const youtubeChannel: { id: string; url: string; fallbackVideos: Video[] } = aboutJson.youtubeChannel;

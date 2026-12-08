@@ -59,10 +59,12 @@ function extractReceiver() {
         let body = "";
         req.on("data", (c) => (body += c));
         req.on("end", async () => {
-          // wp-content/uploads -> public/uploads, online-visualizer -> public/online-visualizer
+          // wp-content/uploads -> public/uploads, online-visualizer -> public/online-visualizer,
+          // the WP Job Manager icon font -> public/fonts
           const ROOTS = [
             ["/wp-content/uploads/", "public/uploads"],
             ["/online-visualizer/", "public/online-visualizer"],
+            ["/wp-content/plugins/wp-job-manager/assets/dist/fonts/", "public/fonts"],
           ];
           const urls = body.split("\n").map((u) => u.trim()).filter((u) => ROOTS.some(([p]) => u.startsWith("https://threesinha.lk" + p)));
           const failed = [];

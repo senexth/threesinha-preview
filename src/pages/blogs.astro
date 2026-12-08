@@ -14,42 +14,44 @@ const blogs = await fetchAll<Blog>("blogs", "publishedDate");
 
 <BaseLayout title="Blogs - Three Sinha">
   <LegacyFonts slot="head" />
-  <div class="ts-blogs">
-    <h1 class="ts-blogs-title">Blogs</h1>
+  <div class="ts-page">
+    <div class="ts-blogs">
+      <h1 class="ts-blogs-title">Blogs</h1>
 
-    {blogs.length === 0 && <p class="ts-blogs-empty">No articles yet.</p>}
+      {blogs.length === 0 && <p class="ts-blogs-empty">No articles yet.</p>}
 
-    <div class="ts-blogs-grid">
-      {
-        blogs.map((blog) => {
-          const src = blog.image ? imageUrl(blog.image, "medium") : blog.imageUrl || "";
-          return (
-            <article class="ts-blog-card">
-              <a class="ts-blog-image" href={blog.link} target="_blank" rel="noopener noreferrer">
-                {src && <img src={src} alt={blog.image?.alternativeText || blog.title} decoding="async" loading="lazy" />}
-              </a>
-              <div class="ts-blog-content">
-                <div class="ts-blog-meta">
-                  <span class="ts-blog-source">{blog.source}</span>
-                  <span class="ts-blog-meta-separator" />
-                  <time datetime={blog.publishedDate}>{longDate(blog.publishedDate)}</time>
+      <div class="ts-blogs-grid">
+        {
+          blogs.map((blog) => {
+            const src = blog.image ? imageUrl(blog.image, "medium") : blog.imageUrl || "";
+            return (
+              <article class="ts-blog-card">
+                <a class="ts-blog-image" href={blog.link} target="_blank" rel="noopener noreferrer">
+                  {src && <img src={src} alt={blog.image?.alternativeText || blog.title} decoding="async" loading="lazy" />}
+                </a>
+                <div class="ts-blog-content">
+                  <div class="ts-blog-meta">
+                    <span class="ts-blog-source">{blog.source}</span>
+                    <span class="ts-blog-meta-separator" />
+                    <time datetime={blog.publishedDate}>{longDate(blog.publishedDate)}</time>
+                  </div>
+                  <h2>
+                    <a href={blog.link} target="_blank" rel="noopener noreferrer">
+                      {blog.title}
+                    </a>
+                  </h2>
+                  <p class="ts-blog-description">{blog.excerpt}</p>
+                  <div class="ts-blog-action">
+                    <a class="ts-blog-read-more" href={blog.link} target="_blank" rel="noopener noreferrer">
+                      Read More <span class="ts-blog-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </div>
                 </div>
-                <h2>
-                  <a href={blog.link} target="_blank" rel="noopener noreferrer">
-                    {blog.title}
-                  </a>
-                </h2>
-                <p class="ts-blog-description">{blog.excerpt}</p>
-                <div class="ts-blog-action">
-                  <a class="ts-blog-read-more" href={blog.link} target="_blank" rel="noopener noreferrer">
-                    Read More <span class="ts-blog-arrow" aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          );
-        })
-      }
+              </article>
+            );
+          })
+        }
+      </div>
     </div>
   </div>
 </BaseLayout>

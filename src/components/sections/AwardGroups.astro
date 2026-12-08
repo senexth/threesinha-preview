@@ -28,6 +28,8 @@ const rows = <T,>(list: T[], size: number) =>
         <div class="p-[10px]">
           <h3 class="font-montserrat text-[20px] leading-[1.3] text-heading max-md:pb-[11px] md:text-[19px]" style={`font-weight:${headingWeight}`}>{group.title}</h3>
         </div>
+        {/* on phones the old page's empty columns each still took 1px */}
+        <div class="h-px md:hidden" aria-hidden="true" />
         {rows(group.awards, 4).map((row) => (
           <div class="grid grid-cols-1 md:grid-cols-4">
             {row.map((award) => (
@@ -36,6 +38,7 @@ const rows = <T,>(list: T[], size: number) =>
                 <h6 class="mt-5 font-montserrat text-[12.77px] leading-[1.25] font-medium text-heading md:text-[14px]">{award.title}</h6>
               </div>
             ))}
+            {row.length < 4 && <div class="md:hidden" style={`height:${4 - row.length}px`} aria-hidden="true" />}
           </div>
         ))}
       </div>

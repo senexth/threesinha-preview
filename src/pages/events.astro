@@ -13,42 +13,44 @@ const events = await fetchAll<Event>("events", "date");
 
 <BaseLayout title="Events - Three Sinha">
   <LegacyFonts slot="head" />
-  <div class="ts-blogs">
-    <h1 class="ts-blogs-title">Events</h1>
+  <div class="ts-page">
+    <div class="ts-blogs">
+      <h1 class="ts-blogs-title">Events</h1>
 
-    {events.length === 0 && <p class="ts-blogs-empty">No events yet.</p>}
+      {events.length === 0 && <p class="ts-blogs-empty">No events yet.</p>}
 
-    <div class="ts-blogs-grid">
-      {
-        events.map((event) => {
-          const href = eventPath(event);
-          return (
-            <article class="ts-blog-card">
-              <a class="ts-blog-image" href={href}>
-                {event.cover && (
-                  <img src={imageUrl(event.cover, "medium")} alt={event.cover.alternativeText || event.title} decoding="async" loading="lazy" />
-                )}
-              </a>
-              <div class="ts-blog-content">
-                <div class="ts-blog-meta">
-                  <span class="ts-blog-source">Event</span>
-                  <span class="ts-blog-meta-separator" />
-                  <time datetime={event.date}>{longDate(event.date)}</time>
+      <div class="ts-blogs-grid">
+        {
+          events.map((event) => {
+            const href = eventPath(event);
+            return (
+              <article class="ts-blog-card">
+                <a class="ts-blog-image" href={href}>
+                  {event.cover && (
+                    <img src={imageUrl(event.cover, "medium")} alt={event.cover.alternativeText || event.title} decoding="async" loading="lazy" />
+                  )}
+                </a>
+                <div class="ts-blog-content">
+                  <div class="ts-blog-meta">
+                    <span class="ts-blog-source">Event</span>
+                    <span class="ts-blog-meta-separator" />
+                    <time datetime={event.date}>{longDate(event.date)}</time>
+                  </div>
+                  <h2>
+                    <a href={href}>{event.title}</a>
+                  </h2>
+                  <p class="ts-blog-description">{event.summary}</p>
+                  <div class="ts-blog-action">
+                    <a class="ts-blog-read-more" href={href}>
+                      Read More <span class="ts-blog-arrow" aria-hidden="true">→</span>
+                    </a>
+                  </div>
                 </div>
-                <h2>
-                  <a href={href}>{event.title}</a>
-                </h2>
-                <p class="ts-blog-description">{event.summary}</p>
-                <div class="ts-blog-action">
-                  <a class="ts-blog-read-more" href={href}>
-                    Read More <span class="ts-blog-arrow" aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          );
-        })
-      }
+              </article>
+            );
+          })
+        }
+      </div>
     </div>
   </div>
 </BaseLayout>

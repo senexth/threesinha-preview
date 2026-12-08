@@ -78,6 +78,10 @@ function toDecls(n, s, tag, ps, attrs, empty) {
     d.width = `${s.__wpx}px`;
   } else if (INLINE.test(disp) || stretchedAbs || gridItem) {
     // width comes from content / offsets / grid columns
+  } else if (flexItem && tag === "span" && !attrs?.textless && s.__w != null && Math.abs(s.__w - 100) > 0.5) {
+    // text inside a flex box (icon list text, button text): a rounded percentage can be a
+    // fraction of a pixel too narrow and wrap the text, so allow 1px more
+    d.width = `calc(${s.__w}% + 1px)`;
   } else if (s.__w != null && s.__wpx === 0) {
     // measured 0 wide (e.g. an image that hadn't loaded yet): let the content decide
   } else if (s.__w == null || Math.abs(s.__w - 100) <= 0.5 || (maxPx && Math.abs(s.__wpx - maxPx) < 1)) {

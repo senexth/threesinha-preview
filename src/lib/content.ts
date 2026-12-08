@@ -45,6 +45,8 @@ export interface Event {
   cover?: StrapiImage | null;
   /** show the cover image at the top of the event page (false = only on the card) */
   showCover?: boolean | null;
+  /** false = no space between the date and the content (as on a few old posts) */
+  headerSpace?: boolean | null;
   gallery?: StrapiImage[] | null;
   content?: string | null;
 }

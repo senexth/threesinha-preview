@@ -1,7 +1,7 @@
 ---
 /**
  * Branch Network card: red left border, shadow, details + branch photo.
- * Desktop: details left, photo right. Mobile: details on top, 200px photo below.
+ * Desktop (from 1025px): details left, photo right. Tablet and mobile: details on top, 200px photo below.
  */
 import type { BranchCard } from "../../data/branches";
 import ContactList from "../ui/ContactList.astro";
@@ -15,12 +15,12 @@ const { branch, class: className } = Astro.props;
 
 <article
   class:list={[
-    "branch-card flex flex-col border-l-4 border-brand shadow-[0_0_10px_0_rgba(0,0,0,0.5)] md:flex-row",
+    "branch-card flex flex-col border-l-4 border-brand shadow-[0_0_10px_0_rgba(0,0,0,0.5)] min-[1025px]:flex-row",
     className,
   ]}
   style={`--card-fs:${branch.fontSize ?? "12.75px"}`}
 >
-  <div class="w-full px-[13.68px] py-[27.36px] md:w-1/2 md:px-[15px] md:py-[30px]">
+  <div class="w-full px-[13.68px] py-[27.36px] md:px-[15px] md:py-[30px] min-[1025px]:w-1/2">
     <h5 class="mb-5 font-montserrat text-[15px] leading-[18px] font-bold text-heading">{branch.name}</h5>
     <div class="card-list">
       <ContactList lines={branch.lines} iconColor={branch.iconColor ?? "#cb0000"} />
@@ -28,7 +28,7 @@ const { branch, class: className } = Astro.props;
     {branch.extraSpace && <div style={`height:${branch.extraSpace}px`} aria-hidden="true" />}
   </div>
   <div
-    class="h-[200px] w-full bg-cover md:h-auto md:min-h-[50px] md:w-1/2"
+    class="h-[200px] w-full bg-cover min-[1025px]:h-auto min-[1025px]:min-h-[50px] min-[1025px]:w-1/2"
     style={`background-image:url('${branch.image}');background-position:50% 100%`}
     role="img"
     aria-label={`${branch.name} branch`}

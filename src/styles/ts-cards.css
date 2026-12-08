@@ -2,6 +2,19 @@
  * Card grid used on Blogs, Events and Promotions.
  * Same design as the old WordPress Blogs page (.ts-blogs).
  */
+/* page box of the old theme around the cards: 20px sides, 60px above and below
+   (+22.5px for its hidden page title) */
+.ts-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 82.5px 20px 60px;
+}
+@media (max-width: 767px) {
+  .ts-page {
+    padding: 41.04px 20px 20.52px;
+  }
+}
+
 .ts-blogs {
   width: 100%;
   max-width: 1206px;

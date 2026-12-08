@@ -11,7 +11,7 @@ const esc = (s: string) =>
 
 const slugOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-function fill(template: string, job: Job): string {
+function fill(template: string, job: Job, extra: Record<string, string> = {}): string {
   const type = job.jobType || "Full Time";
   const location = job.location || "";
   const values: Record<string, string> = {
@@ -25,6 +25,7 @@ function fill(template: string, job: Job): string {
     dateLong: esc(wpDate(job.postedDate)),
     posted: esc(postedAgo(job.postedDate)),
     description: markdown(job.description),
+    ...extra,
   };
   return template.replace(/\{\{(\w+)\}\}/g, (m, key) => values[key] ?? m);
 }
@@ -40,11 +41,24 @@ export function careersPage(jobs: Job[]) {
   };
 }
 
-export function jobPage(job: Job) {
+/**
+ * One job page. Previous / Next Job link to the jobs posted just before and after it
+ * (the same order WordPress used).
+ */
+export function jobPage(job: Job, jobs: Job[]) {
+  const byDate = [...jobs].sort((a, b) => String(a.postedDate ?? "").localeCompare(String(b.postedDate ?? "")));
+  const i = byDate.findIndex((j) => j.slug === job.slug);
+  const prev = byDate[i - 1];
+  const next = byDate[i + 1];
+  const nav = {
+    prevNav: prev ? fill(jobTemplate.prevNavHtml, prev) : "",
+    nextNav: next ? fill(jobTemplate.nextNavHtml, next) : "",
+  };
   return {
     title: fill(jobTemplate.title, job),
-    html: fill(jobTemplate.html, job),
-    css: jobTemplate.css,
+    html: fill(jobTemplate.html, job, nav),
+    // the old job pages only loaded Open Sans 400 and Montserrat 700 (see LegacyFonts.astro)
+    css: jobTemplate.css.replace(/"Open Sans"/g, '"ip-open-sans"').replace(/Montserrat/g, "ip-montserrat"),
     customCss: jobTemplate.customCss,
   };
 }

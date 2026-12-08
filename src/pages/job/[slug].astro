@@ -6,19 +6,21 @@
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CareersTemplate from "../../components/ui/CareersTemplate.astro";
+import LegacyFonts from "../../components/ui/LegacyFonts.astro";
 import { fetchAll, type Job } from "../../lib/content";
 import { jobPage } from "../../lib/careers";
 
 export async function getStaticPaths() {
   const jobs = await fetchAll<Job>("jobs");
-  return jobs.map((job) => ({ params: { slug: job.slug }, props: { job } }));
+  return jobs.map((job) => ({ params: { slug: job.slug }, props: { job, jobs } }));
 }
 
-const { job } = Astro.props as { job: Job };
-const page = jobPage(job);
+const { job, jobs } = Astro.props as { job: Job; jobs: Job[] };
+const page = jobPage(job, jobs);
 ---
 
 <BaseLayout title={page.title} description={job.summary || `${job.title} vacancy at Three Sinha Industries.`}>
+  <LegacyFonts slot="head" />
   <CareersTemplate html={page.html} css={page.css} customCss={page.customCss} />
 </BaseLayout>
 
